@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.LoginController"
+            prefWidth="1200"
+            prefHeight="700"
+            stylesheets="@../css/login.css">
+
+    <HBox AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0"
+          styleClass="main-container">
+
+        <VBox prefWidth="600"
+              HBox.hgrow="ALWAYS"
+              alignment="CENTER"
+              spacing="25"
+              styleClass="left-panel">
+
+            <VBox alignment="CENTER" spacing="5">
+
+                <Label text="⚙ ReTech"
+                       styleClass="brand-name"/>
+
+                <Label text="Repair   •   Service   •   Care"
+                       styleClass="brand-tagline"/>
+
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="0">
+
+                <Label text="Keep Your Devices"
+                       styleClass="slogan"/>
+
+                <Label text="In Good Hands"
+                       styleClass="slogan"/>
+
+                <Region prefHeight="5"/>
+
+                <Separator prefWidth="220"
+                           styleClass="slogan-line"/>
+
+            </VBox>
+
+            <VBox alignment="CENTER"
+                  spacing="20"
+                  styleClass="device-area">
+
+                <HBox alignment="CENTER" spacing="12">
+
+                    <VBox alignment="CENTER"
+                          styleClass="device-card">
+
+                        <Label text="💻"
+                               styleClass="device-icon"/>
+
+                        <Label text="LAPTOP"
+                               styleClass="device-name"/>
+
+                    </VBox>
+
+                    <VBox alignment="CENTER"
+                          styleClass="device-card">
+
+                        <Label text="📱"
+                               styleClass="device-icon"/>
+
+                        <Label text="MOBILE"
+                               styleClass="device-name"/>
+
+                    </VBox>
+
+                    <VBox alignment="CENTER"
+                          styleClass="device-card">
+
+                        <Label text="⌚"
+                               styleClass="device-icon"/>
+
+                        <Label text="SMART WATCH"
+                               styleClass="device-name"/>
+
+                    </VBox>
+
+                </HBox>
+
+                <Label text="Electronic Device Repair &amp; Service Center"
+                       styleClass="left-description"/>
+
+            </VBox>
+
+        </VBox>
+
+
+        <!-- RIGHT PANEL -->
+
+        <VBox prefWidth="600"
+              HBox.hgrow="ALWAYS"
+              alignment="CENTER"
+              spacing="20"
+              styleClass="right-panel">
+
+            <padding>
+                <Insets top="35"
+                        right="55"
+                        bottom="30"
+                        left="55"/>
+            </padding>
+
+            <!-- LOGIN HEADING -->
+
+            <VBox alignment="CENTER" spacing="8">
+
+                <Label text="👥"
+                       styleClass="user-icon"/>
+
+                <Label text="Login to Your Account"
+                       styleClass="login-heading"/>
+
+                <Label text="Access the ReTech Service Management System"
+                       styleClass="login-subheading"/>
+
+            </VBox>
+
+            <Region prefHeight="5"/>
+
+            <!-- USERNAME -->
+
+            <HBox alignment="CENTER"
+                  spacing="15"
+                  styleClass="input-box">
+
+                <Label text="♙"
+                       styleClass="input-icon"/>
+
+                <TextField fx:id="txtUsername"
+                           promptText="Username"
+                           HBox.hgrow="ALWAYS"
+                           styleClass="login-input"/>
+
+            </HBox>
+
+            <!-- PASSWORD -->
+
+            <HBox alignment="CENTER"
+                  spacing="10"
+                  styleClass="input-box">
+
+                <Label text="🔒"
+                       styleClass="input-icon"/>
+
+                <StackPane HBox.hgrow="ALWAYS">
+
+                    <PasswordField fx:id="txtPassword"
+                                   promptText="Password"
+                                   styleClass="login-input"/>
+
+                </StackPane>
+
+            </HBox>
+
+            <!-- LOGIN BUTTON -->
+
+            <Button text="⇥    Login"
+                    onAction="#loginOnAction"
+                    maxWidth="Infinity"
+                    prefHeight="55"
+                    styleClass="login-button"/>
+
+            <!-- OR -->
+
+            <HBox alignment="CENTER" spacing="15">
+
+                <Separator HBox.hgrow="ALWAYS"/>
+
+                <Label text="OR"
+                       styleClass="or-label"/>
+
+                <Separator HBox.hgrow="ALWAYS"/>
+
+            </HBox>
+
+            <!-- CLEAR AND RESET -->
+
+            <HBox spacing="20">
+
+                <Button text="✎   Clear"
+                        onAction="#clearOnAction"
+                        maxWidth="Infinity"
+                        prefHeight="50"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="secondary-button"/>
+
+                <Button text="↻   Reset"
+                        onAction="#resetOnActive"
+                        maxWidth="Infinity"
+                        prefHeight="50"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="secondary-button"/>
+
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- FOOTER -->
+
+            <HBox alignment="CENTER" spacing="10">
+
+                <Label text="🛡"
+                       styleClass="footer-icon"/>
+
+                <Label text="Secure Access"
+                       styleClass="footer-text"/>
+
+                <Label text="|"
+                       styleClass="footer-text"/>
+
+                <Label text="ReTech Service Center © 2025"
+                       styleClass="footer-text"/>
+
+            </HBox>
+
+        </VBox>
+
+    </HBox>
+
+</AnchorPane>
