@@ -1,9 +1,22 @@
-package model;
+package model.entity;
 
-public class LoginDTO {
+import jakarta.persistence.*;
 
+@Entity
+@Table(name = "users")
+public class UsersEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "userId")
+    private int  userId;
+    @Column(name = "username")
     private String username;
+    @Column(name = "password")
     private String password;
+
+    public UsersEntity() {
+    }
 
     public String getUsername() {
         return username;
@@ -20,4 +33,5 @@ public class LoginDTO {
     public void setPassword(String password) {
         this.password = password;
     }
+
 }
