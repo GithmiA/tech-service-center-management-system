@@ -6,7 +6,7 @@
 /* SIDEBAR */
 .sidebar {
     -fx-background-color: linear-gradient(to bottom, #062b63, #001b45);
-    -fx-padding: 15px 12px;
+    -fx-padding: 10 15 15 15;
 }
 
 .logo-area {
@@ -45,8 +45,13 @@
 }
 
 .menu-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #e4edff;
+    -fx-max-width: Infinity;
+            -fx-alignment: CENTER_LEFT;
+            -fx-padding: 12px 10px;
+            -fx-background-radius: 9px;
+            -fx-font-size: 13px;
+            -fx-font-weight: bold;
+            -fx-cursor: hand;
 }
 
 .menu-button:hover {

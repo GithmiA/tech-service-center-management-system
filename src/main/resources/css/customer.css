@@ -31,14 +31,13 @@
 }
 
 .sidebar-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 14 12;
-    -fx-background-radius: 11;
-    -fx-cursor: hand;
+    -fx-max-width: Infinity;
+        -fx-alignment: CENTER_LEFT;
+        -fx-padding: 12px 10px;
+        -fx-background-radius: 9px;
+        -fx-font-size: 13px;
+        -fx-font-weight: bold;
+        -fx-cursor: hand;
 }
 
 .sidebar-button:hover,
@@ -181,7 +180,7 @@
 }
 
 /* BUTTONS */
-.add-button,
+.save-button,
 .update-button,
 .delete-button,
 .clear-button,
@@ -192,10 +191,17 @@
     -fx-background-radius: 8;
     -fx-cursor: hand;
 }
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12345A;
+}
 
-.add-button {
-    -fx-background-color: #1875e5;
-    -fx-text-fill: white;
+.add-customer-button {
+    -fx-padding: 11 12;
+    -fx-background-radius: 8;
+    -fx-background-color: #0588ED;
+    -fx-cursor: hand;
 }
 
 .update-button {

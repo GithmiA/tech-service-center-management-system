@@ -1,78 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.CustomerController"
-            prefWidth="1366"
-            prefHeight="768"
-            styleClass="root-pane"
-            stylesheets="@../css/customer.css">
+<BorderPane prefHeight="768" prefWidth="1366" styleClass="root-pane" stylesheets="@../css/customer.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CustomerController">
 
     <!-- LEFT SIDEBAR -->
     <left>
-        <VBox prefWidth="258.0" styleClass="sidebar" spacing="0">
+        <VBox prefWidth="258.0" spacing="0" styleClass="sidebar">
 
-            <VBox alignment="CENTER" spacing="8" prefHeight="210">
-                <Label text="⚙" styleClass="logo-icon"/>
-                <Label text="ReTech" styleClass="logo-title"/>
-                <Label text="Repair  •  Service  •  Care"
-                       styleClass="logo-subtitle"/>
+            <VBox alignment="CENTER" prefHeight="210" spacing="8">
+                <Label styleClass="logo-icon" text="⚙" />
+                <Label styleClass="logo-title" text="ReTech" />
+                <Label styleClass="logo-subtitle" text="Repair  •  Service  •  Care" />
             </VBox>
 
             <VBox spacing="8" styleClass="navigation">
-                <Button text="⌂   Dashboard"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"
-                        onAction="#dashboardOnAction"/>
+                <Button maxWidth="Infinity" onAction="#dashboardOnAction" styleClass="sidebar-button" text="⌂   Dashboard" />
 
-                <Button text="♙   Customers"
-                        styleClass="sidebar-button, sidebar-active"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button, sidebar-active" text="♙   Customers" />
 
-                <Button text="▣   Device Intake / Repair"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▣   Device Intake / Repair" />
 
-                <Button text="⚒   Repair Management"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="⚒   Repair Management" />
 
-                <Button text="▤   Spare Parts Management"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▤   Spare Parts Management" />
 
-                <Button text="✚   Repair Parts Allocation"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="✚   Repair Parts Allocation" />
 
-                <Button text="▣   Invoice &amp; Payment"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▣   Invoice &amp; Payment" />
 
-                <Button text="◷   Repair History"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="◷   Repair History" />
 
-                <Button text="▤   Reports"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"/>
+                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▤   Reports" />
 
-                <Region VBox.vgrow="ALWAYS"/>
+                <Region VBox.vgrow="ALWAYS" />
 
-                <Separator styleClass="sidebar-separator"/>
+                <Separator styleClass="sidebar-separator" />
 
-                <Button text="⇥   Logout"
-                        styleClass="sidebar-button"
-                        maxWidth="Infinity"
-                        onAction="#logoutOnAction"/>
+                <Button maxWidth="Infinity" onAction="#logoutOnAction" styleClass="sidebar-button" text="⇥   Logout" />
             </VBox>
 
-            <Label text="Secure &amp; Reliable System"
-                   styleClass="sidebar-footer"/>
+            <Label styleClass="sidebar-footer" text="Secure &amp; Reliable System" />
         </VBox>
     </left>
 
@@ -81,226 +62,162 @@
         <VBox spacing="18" styleClass="main-content">
 
             <!-- HEADER -->
-            <HBox alignment="CENTER_LEFT"
-                  spacing="12"
-                  styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="12" styleClass="header">
 
                 <VBox spacing="4">
                     <HBox alignment="CENTER_LEFT" spacing="12">
-                        <Label text="♙" styleClass="home-icon"/>
-                        <Label text="Customer Management"
-                               styleClass="page-title"/>
+                        <Label styleClass="home-icon" text="♙" />
+                        <Label styleClass="page-title" text="Customer Management" />
                     </HBox>
-                    <Label text="Manage your customer information"
-                           styleClass="page-subtitle"/>
+                    <Label styleClass="page-subtitle" text="Manage your customer information" />
                 </VBox>
 
-                <Region HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS" />
 
                 <HBox alignment="CENTER" spacing="10">
-                    <Label text="●" styleClass="user-icon"/>
-                    <Label text="admin" styleClass="admin-label"/>
-                    <Label text="⌄" styleClass="header-icon"/>
+                    <Label styleClass="user-icon" text="●" />
+                    <Label styleClass="admin-label" text="admin" />
+                    <Label styleClass="header-icon" text="⌄" />
                 </HBox>
 
-                <Separator orientation="VERTICAL"/>
+                <Separator orientation="VERTICAL" />
 
                 <VBox spacing="5">
-                    <Label text="▣   Date" styleClass="date-title"/>
-                    <Label text="December 02, 2026"
-                           styleClass="date-subtitle"/>
+                    <Label styleClass="date-title" text="▣   Date" />
+                    <Label styleClass="date-subtitle" text="December 02, 2026" />
                 </VBox>
             </HBox>
 
             <!-- CONTENT AREA -->
-            <HBox spacing="18" VBox.vgrow="ALWAYS"
-                  styleClass="content-area">
+            <HBox spacing="18" styleClass="content-area" VBox.vgrow="ALWAYS">
 
                 <!-- CUSTOMER FORM -->
-                <VBox prefWidth="380"
-                      spacing="16"
-                      styleClass="form-card">
+                <VBox minWidth="311.0" prefHeight="606.0" prefWidth="359.0" spacing="16" styleClass="form-card">
 
-                    <HBox alignment="CENTER_LEFT" spacing="10"
-                          styleClass="form-header">
-                        <Label text="♙" styleClass="form-header-icon"/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+
+                        <Label text="♙" />
+
                         <Label text="Customer Details"
-                               styleClass="form-header-title"/>
+                               styleClass="section-title"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Add Customer"
+                                styleClass="add-customer-button"
+                                onAction="#addCustomerOnAction"/>
+
                     </HBox>
 
                     <VBox spacing="7">
-                        <Label text="Customer ID" styleClass="field-label"/>
+                        <Label styleClass="field-label" text="Customer ID" />
 
-                        <HBox spacing="8" alignment="CENTER_LEFT">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
 
-                            <TextField fx:id="txtCustomerId"
-                                       promptText="Auto Generated"
-                                       editable="false"
-                                       focusTraversable="false"
-                                       styleClass="input-field"
-                                       HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="txtCustomerId" editable="false" focusTraversable="false" promptText="Auto Generated" styleClass="input-field" HBox.hgrow="ALWAYS" />
 
-                            <Button text="Generate"
-                                    onAction="#generateCustomerIdOnAction"
-                                    styleClass="filter-button"/>
+                            <Button fx:id="generateButton" onAction="#generateCustomerIdOnAction" styleClass="filter-button" text="Generate" />
 
                         </HBox>
                     </VBox>
 
                     <VBox spacing="7">
-                        <Label text="Full Name" styleClass="field-label"/>
-                        <TextField fx:id="txtFullName"
-                                   promptText="Enter full name"
-                                   styleClass="input-field"/>
+                        <Label styleClass="field-label" text="Full Name" />
+                        <TextField fx:id="txtFullName" promptText="Enter full name" styleClass="input-field" />
                     </VBox>
 
                     <VBox spacing="7">
-                        <Label text="Email Address" styleClass="field-label"/>
-                        <TextField fx:id="txtEmail"
-                                   promptText="Enter email address"
-                                   styleClass="input-field"/>
+                        <Label styleClass="field-label" text="Email Address" />
+                        <TextField fx:id="txtEmail" promptText="Enter email address" styleClass="input-field" />
                     </VBox>
 
                     <VBox spacing="7">
-                        <Label text="Phone Number" styleClass="field-label"/>
-                        <TextField fx:id="txtPhoneNumber"
-                                   promptText="Enter phone number"
-                                   styleClass="input-field"/>
+                        <Label styleClass="field-label" text="Phone Number" />
+                        <TextField fx:id="txtPhoneNumber" promptText="Enter phone number" styleClass="input-field" />
                     </VBox>
 
                     <VBox spacing="7">
-                        <Label text="Address" styleClass="field-label"/>
-                        <TextArea fx:id="txtAddress"
-                                  promptText="Enter customer address"
-                                  prefRowCount="3"
-                                  wrapText="true"
-                                  styleClass="input-field"/>
+                        <Label styleClass="field-label" text="Address" />
+                        <TextArea fx:id="txtAddress" prefRowCount="3" promptText="Enter customer address" styleClass="input-field" wrapText="true" />
                     </VBox>
 
-                    <Region VBox.vgrow="ALWAYS"/>
+                    <Region VBox.vgrow="ALWAYS" />
 
                     <GridPane hgap="10" vgap="10">
                         <columnConstraints>
-                            <ColumnConstraints percentWidth="50"/>
-                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50" />
+                            <ColumnConstraints percentWidth="50" />
                         </columnConstraints>
 
-                        <Button fx:id="btnAdd"
-                                text="＋  Add Customer"
-                                onAction="#addCustomerOnAction"
-                                styleClass="add-button"
-                                maxWidth="Infinity"
-                                GridPane.columnIndex="0"
-                                GridPane.rowIndex="0"/>
+                        <Button fx:id="btnSave" maxWidth="Infinity" onAction="#saveCustomerOnAction" styleClass="save-button" text="＋  Save Customer" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
-                        <Button fx:id="btnUpdate"
-                                text="✎  Update"
-                                onAction="#updateCustomerOnAction"
-                                styleClass="update-button"
-                                maxWidth="Infinity"
-                                GridPane.columnIndex="1"
-                                GridPane.rowIndex="0"/>
+                        <Button fx:id="btnUpdate" maxWidth="Infinity" onAction="#updateCustomerOnAction" styleClass="update-button" text="✎  Update" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                        <Button fx:id="btnDelete"
-                                text="✕  Delete"
-                                onAction="#deleteCustomerOnAction"
-                                styleClass="delete-button"
-                                maxWidth="Infinity"
-                                GridPane.columnIndex="0"
-                                GridPane.rowIndex="1"/>
+                        <Button fx:id="btnDelete" maxWidth="Infinity" onAction="#deleteCustomerOnAction" styleClass="delete-button" text="✕  Delete" GridPane.columnIndex="0" GridPane.rowIndex="1" />
 
-                        <Button fx:id="btnClear"
-                                text="↻  Clear"
-                                onAction="#clearOnAction"
-                                styleClass="clear-button"
-                                maxWidth="Infinity"
-                                GridPane.columnIndex="1"
-                                GridPane.rowIndex="1"/>
+                        <Button fx:id="btnClear" maxWidth="Infinity" onAction="#clearOnAction" styleClass="clear-button" text="↻  Clear" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
                     </GridPane>
                 </VBox>
 
                 <!-- CUSTOMER TABLE -->
-                <VBox spacing="16" HBox.hgrow="ALWAYS"
-                      styleClass="table-card">
+                <VBox spacing="16" styleClass="table-card" HBox.hgrow="ALWAYS">
 
                     <HBox alignment="CENTER_LEFT" spacing="10">
-                        <Label text="♙" styleClass="form-header-icon"/>
-                        <Label text="Customer List"
-                               styleClass="form-header-title"/>
+                        <Label styleClass="form-header-icon" text="♙" />
+                        <Label styleClass="form-header-title" text="Customer List" />
 
-                        <Region HBox.hgrow="ALWAYS"/>
+                        <Region HBox.hgrow="ALWAYS" />
 
-                        <TextField fx:id="txtSearch"
-                                   promptText="Search customers..."
-                                   prefWidth="230"
-                                   styleClass="search-field"/>
+                        <TextField fx:id="txtSearch" prefWidth="230" promptText="Search customers..." styleClass="search-field" />
 
-                        <Button fx:id="btnFilter"
-                                text="☷  Filter"
-                                styleClass="filter-button"/>
+                        <Button fx:id="btnFilter" styleClass="filter-button" text="↻  Refresh" onAction="#refreschOnAction" />
                     </HBox>
 
-                    <TableView fx:id="tblCustomers"
-                               VBox.vgrow="ALWAYS"
-                               styleClass="customer-table">
+                    <TableView fx:id="tblCustomers" prefHeight="457.0" prefWidth="674.0" styleClass="customer-table"  VBox.vgrow="ALWAYS">
 
                         <columnResizePolicy>
-                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                         </columnResizePolicy>
 
                         <columns>
-                            <TableColumn fx:id="colCustomerId"
-                                         text="ID"
-                                         prefWidth="65"/>
+                            <TableColumn fx:id="colCustomerId" prefWidth="65" text="ID" />
 
-                            <TableColumn fx:id="colFullName"
-                                         text="Customer Name"
-                                         prefWidth="150"/>
+                            <TableColumn fx:id="colFullName" prefWidth="122.39994812011719" text="Customer Name" />
 
-                            <TableColumn fx:id="colEmail"
-                                         text="Email"
-                                         prefWidth="170"/>
+                            <TableColumn fx:id="colEmail" prefWidth="115.20001220703125" text="Email" />
 
-                            <TableColumn fx:id="colPhoneNumber"
-                                         text="Phone Number"
-                                         prefWidth="120"/>
+                            <TableColumn fx:id="colPhoneNumber" prefWidth="104.0" text="Phone Number" />
 
-                            <TableColumn fx:id="colAddress"
-                                         text="Address"
-                                         prefWidth="150"/>
+                            <TableColumn fx:id="colAddress" prefWidth="108.79989624023438" text="Address" />
 
-                            <TableColumn fx:id="colAction"
-                                         text="Action"
-                                         prefWidth="100"/>
+                            <TableColumn fx:id="colAction" prefWidth="138.400146484375" text="Action" />
                         </columns>
                     </TableView>
 
                     <!-- TABLE FOOTER -->
                     <HBox alignment="CENTER_LEFT" styleClass="pagination">
-                        <Label text="♙" styleClass="total-icon"/>
-                        <Label text="Total Customers:"
-                               styleClass="total-label"/>
-                        <Label fx:id="lblTotalCustomers"
-                               text="0"
-                               styleClass="total-count"/>
+                        <Label styleClass="total-icon" text="♙" />
+                        <Label styleClass="total-label" text="Total Customers:" />
+                        <Label fx:id="lblTotalCustomers" styleClass="total-count" text="0" />
 
-                        <Region HBox.hgrow="ALWAYS"/>
+                        <Region HBox.hgrow="ALWAYS" />
 
-                        <Label text="Showing customers"
-                               styleClass="pagination-label"/>
+                        <Label styleClass="pagination-label" text="Showing customers" />
                     </HBox>
                 </VBox>
             </HBox>
 
             <!-- BOTTOM FOOTER -->
             <HBox alignment="CENTER_LEFT" styleClass="footer">
-                <Label text="🔒  Secure &amp; Reliable System"
-                       styleClass="footer-label"/>
+                <Label styleClass="footer-label" text="🔒  Secure &amp; Reliable System" />
 
-                <Region HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS" />
 
-                <Label text="ReTech Service Center © 2026  |  v1.0.0"
-                       styleClass="footer-label"/>
+                <Label styleClass="footer-label" text="ReTech Service Center © 2026  |  v1.0.0" />
             </HBox>
 
         </VBox>

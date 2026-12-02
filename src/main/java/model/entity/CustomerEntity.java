@@ -24,6 +24,14 @@ public class CustomerEntity {
     public CustomerEntity() {
     }
 
+    public CustomerEntity(String customerId, String fullName, String email, String phoneNumber, String address) {
+        this.customerId = customerId;
+        this.fullName = fullName;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.address = address;
+    }
+
     public String getCustomerId() {
         return customerId;
     }
