@@ -7,8 +7,8 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.CustomerController"
-            prefWidth="1366.0"
-            prefHeight="768.0"
+            prefWidth="1366"
+            prefHeight="768"
             styleClass="root-pane"
             stylesheets="@../css/customer.css">
 
@@ -130,9 +130,21 @@
 
                     <VBox spacing="7">
                         <Label text="Customer ID" styleClass="field-label"/>
-                        <TextField fx:id="txtCustomerId"
-                                   promptText="Enter customer ID"
-                                   styleClass="input-field"/>
+
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+
+                            <TextField fx:id="txtCustomerId"
+                                       promptText="Auto Generated"
+                                       editable="false"
+                                       focusTraversable="false"
+                                       styleClass="input-field"
+                                       HBox.hgrow="ALWAYS"/>
+
+                            <Button text="Generate"
+                                    onAction="#generateCustomerIdOnAction"
+                                    styleClass="filter-button"/>
+
+                        </HBox>
                     </VBox>
 
                     <VBox spacing="7">
