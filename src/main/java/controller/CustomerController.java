@@ -12,6 +12,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import service.CustomerService;
 
 import java.io.IOException;
 
@@ -74,6 +75,8 @@ public class CustomerController {
     @FXML
     private TextField txtSearch;
 
+    CustomerService customerService = new CustomerService();
+
     @FXML
     void addCustomerOnAction(ActionEvent event) {
 
@@ -122,5 +125,7 @@ public class CustomerController {
 
     @FXML
     public void generateCustomerIdOnAction(ActionEvent event) {
+        txtCustomerId.setText(customerService.generateId(true));
+
     }
 }
