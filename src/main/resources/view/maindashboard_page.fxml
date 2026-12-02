@@ -49,44 +49,54 @@
 
                 <Button text="⌂   Dashboard"
                         styleClass="active-menu"
+                        onAction="#dashboardOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="♟   Customers"
                         styleClass="menu-button"
+                        onAction="#addCustomerOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="▣   Device Intake / Repair"
                         styleClass="menu-button"
+                        onAction="#addDeviceOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="⚒   Repair Management"
                         styleClass="menu-button"
+                        onAction="#repairManagementOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="▦   Spare Parts Management"
                         styleClass="menu-button"
+                        onAction="#sparePartsManagementOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="✚   Repair Parts Allocation"
                         styleClass="menu-button"
+                        onAction="#repairPartsAllocationOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="▤   Invoice &amp; Payment"
                         styleClass="menu-button"
+                        onAction="#invoiceAndPaymentOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="◷   Repair History"
                         styleClass="menu-button"
+                        onAction="#repairHistoryOnAction"
                         maxWidth="Infinity"/>
 
                 <Button text="▥   Reports"
                         styleClass="menu-button"
+                        onAction="#reportsOnAction"
                         maxWidth="Infinity"/>
 
                 <Separator/>
 
                 <Button text="⇥   Logout"
                         styleClass="menu-button"
+                        onAction="#logoutOnAction"
                         maxWidth="Infinity"/>
 
             </VBox>
