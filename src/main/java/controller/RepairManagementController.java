@@ -5,19 +5,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import model.dto.RepairDTO;
 import service.RepairManagementService;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public class RepairManagementController {
 
@@ -31,10 +27,10 @@ public class RepairManagementController {
     private Button btnUpdate;
 
     @FXML
-    private ComboBox<?> cmbStatus;
+    private ComboBox<String> cmbStatus;
 
     @FXML
-    private ComboBox<?> cmbTechnician;
+    private TextField txtTechnician;
 
     @FXML
     private TableColumn<RepairDTO, Void> colAction;
@@ -106,11 +102,59 @@ public class RepairManagementController {
         colTechnician.setCellValueFactory(new PropertyValueFactory<>("technician"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
+        cmbStatus.getItems().addAll(
+                "Received",
+                "Diagnosing",
+                "In Progress",
+                "Ready for Collection",
+                "Collected",
+                "Cancelled"
+        );
+
         setUpActionColumn();
         tblRepairs.setItems(repairManagementService.loadTable());
     }
 
+
     private void setUpActionColumn() {
+        colAction.setCellFactory(cilumn ->new TableCell<RepairDTO,Void>(){
+
+            private final Button viewButton = new Button("View");
+            private final HBox button = new HBox(5);
+
+            {
+                button.getChildren().addAll(viewButton);
+                viewButton.setStyle(
+                        "-fx-background-color: #0D6EFD;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                viewButton.setOnAction(event -> {
+                   RepairDTO repairDTO1 =  getTableView().getItems().get(getIndex());
+
+                   txtRepairId.setText(repairDTO1.getRepairId());
+                   txtCustomerName.setText(repairDTO1.getCustomerName());
+                   txtBrand.setText(repairDTO1.getBrand());
+                   txtModel.setText(repairDTO1.getModel());
+                   txtDeviceType.setText(repairDTO1.getDeviceType());
+                   txtReportedFault.setText(repairDTO1.getReportedFault());
+                   txtServiceCharge.setText(repairDTO1.getEstimatedServiceCharge().toString());
+                    txtTechnician.setText(repairDTO1.getTechnician());
+                    cmbStatus.setValue(repairDTO1.getStatus());
+                });
+            }
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+                if(empty){
+                    setGraphic(null);
+                }else {
+                    setGraphic(button);
+                }
+            }
+        });
 
     }
 

@@ -217,7 +217,7 @@
                                           GridPane.rowIndex="1">
                                         <Label styleClass="field-label"
                                                text="Technician"/>
-                                        <ComboBox fx:id="cmbTechnician"
+                                        <TextField fx:id="txtTechnician"
                                                   promptText="Select technician"
                                                   maxWidth="Infinity"
                                                   styleClass="input-field"/>
