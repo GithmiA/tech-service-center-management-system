@@ -321,4 +321,38 @@ public class CustomerController {
         }
         stage.show();
     }
+    @FXML
+    public void deviceIntakeOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/deviceintake_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
+    }
+
+    @FXML
+    public void repairManagementOnAction(ActionEvent event) {
+    }
+
+    @FXML
+    public void spairPartsManagementOnAction(ActionEvent event) {
+    }
+
+    @FXML
+    public void partsAllocationOnAction(ActionEvent event) {
+    }
+
+    @FXML
+    public void paymentOnAction(ActionEvent event) {
+    }
+
+    @FXML
+    public void repairHistoryOnAction(ActionEvent event) {
+    }
+
+    @FXML
+    public void reportsOnAction(ActionEvent event) {
+    }
 }

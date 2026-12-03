@@ -32,19 +32,19 @@
 
                 <Button maxWidth="Infinity" styleClass="sidebar-button, sidebar-active" text="♙   Customers" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▣   Device Intake / Repair" />
+                <Button maxWidth="Infinity" onAction="#deviceIntakeOnAction" styleClass="sidebar-button" text="▣   Device Intake / Repair" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="⚒   Repair Management" />
+                <Button maxWidth="Infinity" onAction="#repairManagementOnAction" styleClass="sidebar-button" text="⚒   Repair Management" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▤   Spare Parts Management" />
+                <Button maxWidth="Infinity" onAction="#spairPartsManagementOnAction" styleClass="sidebar-button" text="▤   Spare Parts Management" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="✚   Repair Parts Allocation" />
+                <Button maxWidth="Infinity" onAction="#partsAllocationOnAction" styleClass="sidebar-button" text="✚   Repair Parts Allocation" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▣   Invoice &amp; Payment" />
+                <Button maxWidth="Infinity" onAction="#paymentOnAction" styleClass="sidebar-button" text="▣   Invoice &amp; Payment" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="◷   Repair History" />
+                <Button maxWidth="Infinity" onAction="#repairHistoryOnAction" styleClass="sidebar-button" text="◷   Repair History" />
 
-                <Button maxWidth="Infinity" styleClass="sidebar-button" text="▤   Reports" />
+                <Button maxWidth="Infinity" onAction="#reportsOnAction" styleClass="sidebar-button" text="▤   Reports" />
 
                 <Region VBox.vgrow="ALWAYS" />
 

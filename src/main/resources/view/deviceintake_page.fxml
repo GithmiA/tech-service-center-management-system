@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DeviceIntakeController"
+            stylesheets="@../css/device_intake.css"
+            styleClass="root">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" styleClass="sidebar">
+
+            <VBox alignment="CENTER" spacing="5"
+                  styleClass="logo-area">
+                <Label text="⚙" styleClass="logo-icon"/>
+                <Label text="ReTech" styleClass="logo-title"/>
+                <Label text="Repair • Service • Care"
+                       styleClass="logo-subtitle"/>
+            </VBox>
+
+            <VBox spacing="8" styleClass="menu-container">
+
+                <Button text="⌂   Dashboard"
+                        styleClass="menu-button"
+                        onAction="#dashboardOnAction"
+                />
+
+                <Button text="♟   Customers"
+                        styleClass="menu-button"
+                        onAction="#customerOnAction"
+                />
+
+                <Button text="▣   Device Intake /&#10;       Repair Registration"
+                        styleClass="active-menu"/>
+
+                <Button text="⚒   Repair Management"
+                        styleClass="menu-button"/>
+
+                <Button text="◇   Spare Parts Management"
+                        styleClass="menu-button"/>
+
+                <Button text="✚   Repair Parts Allocation"
+                        styleClass="menu-button"/>
+
+                <Button text="▣   Invoice &amp; Payment"
+                        styleClass="menu-button"/>
+
+                <Button text="◷   Repair History"
+                        styleClass="menu-button"/>
+
+                <Button text="▥   Reports"
+                        styleClass="menu-button"/>
+
+                <Separator/>
+
+                <Button text="⚙   Settings"
+                        styleClass="menu-button"/>
+
+                <Button text="⇥   Logout"
+                        styleClass="menu-button"/>
+
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="Secure &amp; Reliable System"
+                   styleClass="sidebar-footer"/>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="15" styleClass="main-container">
+
+            <!-- TOP BAR -->
+            <HBox alignment="CENTER_LEFT"
+                  spacing="15"
+                  styleClass="topbar">
+
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="▣  Device Intake / Repair Registration"
+                           styleClass="page-title"/>
+
+                    <Label text="Register new device for repair service"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <Label text="●"
+                       styleClass="profile-icon"/>
+
+                <Label text="admin"
+                       styleClass="admin-name"/>
+
+                <Separator orientation="VERTICAL"/>
+
+                <Label text="▦"
+                       styleClass="date-icon"/>
+
+                <VBox spacing="2">
+                    <Label text="Device Registration"
+                           styleClass="date-title"/>
+                    <Label text="ReTech Service Center"
+                           styleClass="date-subtitle"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- CONTENT AREA -->
+            <HBox spacing="15" VBox.vgrow="ALWAYS">
+
+                <!-- PROMO PANEL -->
+                <VBox prefWidth="210"
+                      minWidth="180"
+                      alignment="CENTER"
+                      spacing="20"
+                      styleClass="promo-card">
+
+                    <Label text="📱"
+                           styleClass="promo-device-icon"/>
+
+                    <Label text="🔧"
+                           styleClass="promo-tool-icon"/>
+
+                    <Label text="Keep Your Devices&#10;In Good Hands"
+                           styleClass="promo-title"
+                           wrapText="true"/>
+
+                    <Label text="Repair • Service • Care"
+                           styleClass="promo-feature"/>
+
+                </VBox>
+
+                <!-- REGISTRATION FORM -->
+                <VBox spacing="0"
+                      HBox.hgrow="ALWAYS"
+                      styleClass="form-card">
+
+                    <!-- FORM HEADER -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12"
+                          styleClass="form-header">
+
+                        <Label text="✚"
+                               styleClass="form-header-icon"/>
+
+                        <Label text="New Repair Registration"
+                               styleClass="form-header-title"/>
+
+                    </HBox>
+
+                    <!-- FORM BODY -->
+                    <HBox spacing="20"
+                          VBox.vgrow="ALWAYS"
+                          styleClass="form-body">
+
+                        <!-- LEFT FORM COLUMN -->
+                        <VBox spacing="14"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="form-column">
+
+                            <!-- REPAIR ID -->
+                            <VBox spacing="7">
+                                <Label styleClass="field-label" text="Customer ID" />
+
+                                <HBox alignment="CENTER_LEFT" spacing="8">
+
+                                    <TextField fx:id="txtRepairId" editable="false" focusTraversable="false" promptText="Auto Generated" styleClass="form-input" HBox.hgrow="ALWAYS" />
+
+                                    <Button fx:id="generateButton" onAction="#generateRepairIdOnAction" styleClass="filter-button" text="Generate" />
+
+                                </HBox>
+                            </VBox>
+
+                            <!-- CUSTOMER -->
+                            <VBox spacing="6">
+                                <Label text="Customer"
+                                       styleClass="field-label"/>
+
+                                <ComboBox fx:id="cmbCustomer"
+                                          promptText="Select Customer"
+                                          maxWidth="Infinity"
+                                          styleClass="form-combo"/>
+                            </VBox>
+
+                            <!-- DEVICE TYPE -->
+                            <VBox spacing="6">
+                                <Label text="Device Type"
+                                       styleClass="field-label"/>
+
+                                <ComboBox fx:id="cmbDeviceType"
+                                          promptText="Select Device Type"
+                                          maxWidth="Infinity"
+                                          styleClass="form-combo"/>
+                            </VBox>
+
+                            <!-- BRAND -->
+                            <VBox spacing="6">
+                                <Label text="Brand"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="txtBrand"
+                                           promptText="Enter Brand..."
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                            <!-- MODEL -->
+                            <VBox spacing="6">
+                                <Label text="Model"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="txtModel"
+                                           promptText="Enter Model..."
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                            <!-- SERIAL NUMBER -->
+                            <VBox spacing="6">
+                                <Label text="Serial Number"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="txtSerialNumber"
+                                           promptText="Enter Serial Number..."
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                        </VBox>
+
+                        <Separator orientation="VERTICAL"/>
+
+                        <!-- RIGHT FORM COLUMN -->
+                        <VBox spacing="14"
+                              HBox.hgrow="ALWAYS"
+                              styleClass="form-column">
+
+                            <!-- REPORTED FAULT -->
+                            <VBox spacing="6">
+                                <Label text="Reported Fault"
+                                       styleClass="field-label"/>
+
+                                <TextArea fx:id="txtReportedFault"
+                                          promptText="Describe the fault..."
+                                          prefRowCount="4"
+                                          wrapText="true"
+                                          styleClass="form-textarea"/>
+                            </VBox>
+
+                            <!-- RECEIVED DATE -->
+                            <VBox spacing="6">
+                                <Label text="Received Date"
+                                       styleClass="field-label"/>
+
+                                <DatePicker fx:id="dateReceived"
+                                            promptText="Select Received Date"
+                                            maxWidth="Infinity"
+                                            styleClass="form-date"/>
+                            </VBox>
+
+                            <!-- ESTIMATED COMPLETION -->
+                            <VBox spacing="6">
+                                <Label text="Estimated Completion Date"
+                                       styleClass="field-label"/>
+
+                                <DatePicker fx:id="dateEstimatedCompletion"
+                                            promptText="Select Completion Date"
+                                            maxWidth="Infinity"
+                                            styleClass="form-date"/>
+                            </VBox>
+
+                            <!-- TECHNICIAN -->
+                            <VBox spacing="6">
+                                <Label text="Assigned Technician"
+                                       styleClass="field-label"/>
+
+                                <ComboBox fx:id="cmbTechnician"
+                                          promptText="Select Technician"
+                                          maxWidth="Infinity"
+                                          styleClass="form-combo"/>
+                            </VBox>
+
+                            <!-- SERVICE CHARGE -->
+                            <VBox spacing="6">
+                                <Label text="Estimated Service Charge (LKR)"
+                                       styleClass="field-label"/>
+
+                                <TextField fx:id="txtEstimatedCharge"
+                                           promptText="Enter amount (LKR)..."
+                                           styleClass="form-input"/>
+                            </VBox>
+
+                        </VBox>
+
+                    </HBox>
+
+                    <!-- BUTTON AREA -->
+                    <HBox alignment="CENTER"
+                          spacing="15"
+                          styleClass="button-area">
+
+                        <Button text="▣   Register Repair"
+                                onAction="#registerRepairOnAction"
+                                styleClass="register-button"/>
+
+                        <Button text="⟳   Clear"
+                                onAction="#clearOnAction"
+                                styleClass="clear-button"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+
+            <!-- FOOTER -->
+            <HBox alignment="CENTER_LEFT"
+                  styleClass="footer">
+
+                <Label text="✓  Secure &amp; Reliable System"
+                       styleClass="footer-text"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="ReTech Service Center © 2026  |  v1.0.0"
+                       styleClass="footer-text"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
