@@ -73,32 +73,72 @@ public class DeviceIntakeController {
     @FXML
     void registerRepairOnAction(ActionEvent event) {
 
-        String repairId = txtRepairId.getText();
-        String customerId = cmbCustomer.getValue().getCustomerId();
-        String customerName = cmbCustomer.getValue().getFullName();
-        String deviceType = cmbDeviceType.getValue();
-        String brand = txtBrand.getText();
-        String model = txtModel.getText();
-        String serialNumber = txtSerialNumber.getText();
-        String fault = txtReportedFault.getText();
-        LocalDate receivedDate = dateReceived.getValue();
-        LocalDate completion = dateEstimatedCompletion.getValue();
-        String technician = cmbTechnician.getValue();
-        BigDecimal serviceChange = new BigDecimal(txtEstimatedCharge.getText());
+        try {
 
-        if ((repairId.trim().isEmpty() && customerId.trim().isEmpty()
-                && customerName.trim().isEmpty() && deviceType.trim().isEmpty()
-                && brand.trim().isEmpty() && model.trim().isEmpty()
-                && serialNumber.trim().isEmpty() && fault.trim().isEmpty()
-                && technician.trim().isEmpty()) && (receivedDate == null && completion == null && serviceChange == null) ){
+            String repairId = txtRepairId.getText();
+            String customerId = cmbCustomer.getValue().getCustomerId();
+            String customerName = cmbCustomer.getValue().getFullName();
 
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("TextField is empty!");
-            alert.showAndWait();
+            if (customerId.trim().isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("Select Customer is empty!");
+                alert.showAndWait();
+            }
 
-        } else {
+            String deviceType = cmbDeviceType.getValue();
+            String brand = txtBrand.getText();
+            String model = txtModel.getText();
+            String serialNumber = txtSerialNumber.getText();
+            String fault = txtReportedFault.getText();
+            LocalDate receivedDate = dateReceived.getValue();
+            LocalDate completion = dateEstimatedCompletion.getValue();
+            String technician = cmbTechnician.getValue();
+            BigDecimal serviceChange = new BigDecimal(txtEstimatedCharge.getText().trim());
+
+
+            if (repairId.trim().isEmpty() || customerId.trim().isEmpty()
+                    || customerName.trim().isEmpty() || deviceType.trim().isEmpty()
+                    || brand.trim().isEmpty() || model.trim().isEmpty()
+                    || serialNumber.trim().isEmpty() || fault.trim().isEmpty()
+                    || technician.trim().isEmpty() ||
+                    receivedDate == null ||
+                    completion == null ) {
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("TextField is empty!");
+                alert.showAndWait();
+
+            }
+
+            if (completion.isBefore(receivedDate)) {
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("Completion date cannot be earlier than received date!");
+                alert.showAndWait();
+            }
+
+            try {
+                if (serviceChange.compareTo(BigDecimal.ZERO) < 0) {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Error");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Service charge cannot be negative!");
+                    alert.showAndWait();
+                }
+            } catch (NumberFormatException e) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("Please enter a valid service charge!");
+                alert.showAndWait();
+            }
+
             repairDTO.setRepairId(repairId);
             repairDTO.setCustomerId(customerId);
             repairDTO.setDeviceType(deviceType);
@@ -116,11 +156,22 @@ public class DeviceIntakeController {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Success");
             alert.setHeaderText(null);
-            alert.setContentText("Customer Added Successfully!");
+            alert.setContentText("Device Added Successfully!");
             alert.showAndWait();
             clearOnAction();
 
+        } catch (Exception e) {
+            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Unable to add Device!");
+            alert.showAndWait();
         }
+
+
+
+
 
 
     }

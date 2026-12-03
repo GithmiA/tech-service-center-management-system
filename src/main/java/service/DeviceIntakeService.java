@@ -46,7 +46,7 @@ public class DeviceIntakeService {
             return customerDTOList;
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Device Added Failed!",e);
         }
 
     }
