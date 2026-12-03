@@ -1,5 +1,6 @@
 package model.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class RepairDTO {
@@ -14,7 +15,7 @@ public class RepairDTO {
     private LocalDate receivedDate;
     private LocalDate estimatedCompletionDate;
     private String technician;
-    private String estimatedServiceCharge;
+    private BigDecimal estimatedServiceCharge;
     private String status;
     private String diagnosis;
     private String technicianNotes;
@@ -102,11 +103,11 @@ public class RepairDTO {
         this.technician = technician;
     }
 
-    public String getEstimatedServiceCharge() {
+    public BigDecimal getEstimatedServiceCharge() {
         return estimatedServiceCharge;
     }
 
-    public void setEstimatedServiceCharge(String estimatedServiceCharge) {
+    public void setEstimatedServiceCharge(BigDecimal estimatedServiceCharge) {
         this.estimatedServiceCharge = estimatedServiceCharge;
     }
 

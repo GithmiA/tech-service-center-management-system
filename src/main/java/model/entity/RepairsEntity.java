@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -33,7 +34,7 @@ public class RepairsEntity {
     @Column(name = "technician")
     private String technician;
     @Column(name = "estimatedservicecharge")
-    private String estimatedServiceCharge;
+    private BigDecimal estimatedServiceCharge;
     @Column(name = "status")
     private String status;
     @Column(name = "diagnosis")
@@ -43,6 +44,21 @@ public class RepairsEntity {
 
 
     public RepairsEntity() {
+    }
+
+    public RepairsEntity(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, String reportedFault, LocalDate receivedDate, LocalDate estimatedCompletionDate, String technician, BigDecimal estimatedServiceCharge, String status) {
+        this.repairId = repairId;
+        this.customerId = customerId;
+        this.deviceType = deviceType;
+        this.brand = brand;
+        this.model = model;
+        this.serialNumber = serialNumber;
+        this.reportedFault = reportedFault;
+        this.receivedDate = receivedDate;
+        this.estimatedCompletionDate = estimatedCompletionDate;
+        this.technician = technician;
+        this.estimatedServiceCharge = estimatedServiceCharge;
+        this.status = status;
     }
 
     public String getRepairId() {
@@ -125,11 +141,11 @@ public class RepairsEntity {
         this.technician = technician;
     }
 
-    public String getEstimatedServiceCharge() {
+    public BigDecimal getEstimatedServiceCharge() {
         return estimatedServiceCharge;
     }
 
-    public void setEstimatedServiceCharge(String estimatedServiceCharge) {
+    public void setEstimatedServiceCharge(BigDecimal estimatedServiceCharge) {
         this.estimatedServiceCharge = estimatedServiceCharge;
     }
 

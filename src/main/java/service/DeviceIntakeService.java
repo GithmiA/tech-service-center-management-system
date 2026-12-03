@@ -1,6 +1,14 @@
 package service;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import model.dto.CustomerDTO;
+import model.dto.RepairDTO;
+import model.entity.CustomerEntity;
 import ropository.RepairRepository;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DeviceIntakeService {
 
@@ -18,5 +26,33 @@ public class DeviceIntakeService {
             return newCustomerId;
         }
         return "false";
+    }
+
+    public List<CustomerDTO> getAllCustomers() {
+
+        List<CustomerDTO> customerDTOList = new ArrayList<>();
+
+        try {
+            List<CustomerEntity> customerEntityList = repairRepository.getAllCustomer();
+
+            for (CustomerEntity customerEntity : customerEntityList) {
+                CustomerDTO customerDTO = new CustomerDTO();
+
+                customerDTO.setCustomerId(customerEntity.getCustomerId());
+                customerDTO.setFullName(customerEntity.getFullName());
+
+                customerDTOList.add(customerDTO);
+            }
+            return customerDTOList;
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public void registerDivice(RepairDTO repairDTO) {
+
+        repairRepository.saveDevice(repairDTO);
     }
 }

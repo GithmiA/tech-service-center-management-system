@@ -111,7 +111,7 @@ public class CustomerController {
             if(cutomerId.trim().isEmpty() && fullname.trim().isEmpty() && email.trim().isEmpty() && phonenumber.trim().isEmpty() && address.trim().isEmpty()) {
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Success");
+                alert.setTitle("Error");
                 alert.setHeaderText(null);
                 alert.setContentText("TextField is empty!");
                 alert.showAndWait();
