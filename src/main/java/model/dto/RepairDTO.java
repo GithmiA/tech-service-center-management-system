@@ -19,6 +19,7 @@ public class RepairDTO {
     private String status;
     private String diagnosis;
     private String technicianNotes;
+    private String customerName;
 
     public RepairDTO() {
     }
@@ -133,5 +134,13 @@ public class RepairDTO {
 
     public void setTechnicianNotes(String technicianNotes) {
         this.technicianNotes = technicianNotes;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 }

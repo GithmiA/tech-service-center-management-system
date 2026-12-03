@@ -37,6 +37,7 @@
                         styleClass="active-menu"/>
 
                 <Button text="⚒   Repair Management"
+                        onAction="#repairManagementOnAction"
                         styleClass="menu-button"/>
 
                 <Button text="◇   Spare Parts Management"
