@@ -47,4 +47,9 @@ public class RepairManagementService {
         }
         return repairDTOList;
     }
+
+    public boolean updateRepairDevice(RepairDTO repairDTO) {
+
+        return repairManagementRepository.updateDetails(repairDTO);
+    }
 }

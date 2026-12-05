@@ -115,6 +115,37 @@ public class RepairManagementController {
         tblRepairs.setItems(repairManagementService.loadTable());
     }
 
+    @FXML
+    void updateRepairOnAction(ActionEvent event) {
+
+        String diagnosis = txtDiagnosis.getText();
+        BigDecimal serviceCharge = new BigDecimal(txtServiceCharge.getText());
+        String status = cmbStatus.getValue();
+        String technicianNote = txtTechnicianNotes.getText();
+
+        repairDTO.setTechnicianNotes(technicianNote);
+        repairDTO.setDiagnosis(diagnosis);
+        repairDTO.setStatus(status);
+        repairDTO.setEstimatedServiceCharge(serviceCharge);
+        repairDTO.setRepairId(txtRepairId.getText());
+
+        if(repairManagementService.updateRepairDevice(repairDTO)) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Success");
+            alert.setHeaderText(null);
+            alert.setContentText("Repair Updated Successfully!");
+            alert.showAndWait();
+
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Unable to Update Repair!");
+            alert.showAndWait();
+        }
+
+    }
+
 
     private void setUpActionColumn() {
         colAction.setCellFactory(cilumn ->new TableCell<RepairDTO,Void>(){
@@ -141,8 +172,10 @@ public class RepairManagementController {
                    txtDeviceType.setText(repairDTO1.getDeviceType());
                    txtReportedFault.setText(repairDTO1.getReportedFault());
                    txtServiceCharge.setText(repairDTO1.getEstimatedServiceCharge().toString());
-                    txtTechnician.setText(repairDTO1.getTechnician());
-                    cmbStatus.setValue(repairDTO1.getStatus());
+                   txtTechnician.setText(repairDTO1.getTechnician());
+                   cmbStatus.setValue(repairDTO1.getStatus());
+                   txtTechnicianNotes.setText(repairDTO1.getTechnicianNotes());
+                   txtDiagnosis.setText(repairDTO1.getDiagnosis());
                 });
             }
             @Override
@@ -253,11 +286,15 @@ public class RepairManagementController {
     @FXML
     void spairPartsManagementOnAction(ActionEvent event) {
 
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Sparepartsmanagement_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
+
     }
 
-    @FXML
-    void updateRepairOnAction(ActionEvent event) {
-
-    }
 
 }

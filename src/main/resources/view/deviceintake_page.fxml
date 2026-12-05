@@ -41,6 +41,7 @@
                         styleClass="menu-button"/>
 
                 <Button text="◇   Spare Parts Management"
+                        onAction="#spairpartsmanagementOnAction"
                         styleClass="menu-button"/>
 
                 <Button text="✚   Repair Parts Allocation"
