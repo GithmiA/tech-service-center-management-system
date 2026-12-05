@@ -5,25 +5,22 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 import model.dto.SparePartsDTO;
 import service.SparePartsManagementService;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public class SparePartsManagementConrtoller {
 
     @FXML
-    private ComboBox<?> cmbCategory;
+    private ComboBox<String> cmbCategory;
 
     @FXML
-    private ComboBox<?> cmbCompatibleDevice;
+    private ComboBox<String> cmbCompatibleDevice;
 
     @FXML
     private TableColumn<?, ?> colAction;
@@ -82,7 +79,91 @@ public class SparePartsManagementConrtoller {
     @FXML
     void savePartOnAction(ActionEvent event) {
 
+        try {
 
+            String partId = txtPartId.getText();
+            String partName = txtPartName.getText();
+            String compatibleDevice = cmbCompatibleDevice.getValue().toString();
+            BigDecimal unitprice = new BigDecimal(txtUnitPrice.getText());
+            String stockquantity = txtStockQuantity.getText();
+            String reorderlevel = txtReorderLevel.getText();
+            String category = cmbCategory.getValue().toString();
+
+            if (partId.trim().isEmpty() || partName.trim().isEmpty() ||
+                    compatibleDevice.trim().isEmpty() ||
+                    stockquantity.trim().isEmpty() || reorderlevel.trim().isEmpty() ||category.trim().isEmpty()) {
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("TextField is empty!");
+                alert.showAndWait();
+
+            }
+
+            try {
+
+                if (unitprice.compareTo(BigDecimal.ZERO) < 0) {
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Error");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Service charge cannot be negative!");
+                    alert.showAndWait();
+                }
+
+            } catch (NumberFormatException e) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText(null);
+                alert.setContentText("Please enter a valid service charge!");
+                alert.showAndWait();
+            }
+
+            sparePartsDTO.setPartId(partId);
+            sparePartsDTO.setPartName(partName);
+            sparePartsDTO.setCategory(category);
+            sparePartsDTO.setCompatibleDevice(compatibleDevice);
+            sparePartsDTO.setUnitPrice(unitprice);
+            sparePartsDTO.setStockQuantity(stockquantity);
+            sparePartsDTO.setReorderLevel(reorderlevel);
+
+            service.saveSparePartsDetails(sparePartsDTO);
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Success");
+            alert.setHeaderText(null);
+            alert.setContentText("Device Added Successfully!");
+            alert.showAndWait();
+
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Unable to add Device!");
+            alert.showAndWait();
+        }
+
+    }
+
+    @FXML
+    public void initialize() {
+
+        cmbCategory.getItems().addAll(
+                "Battery",
+                "Memory",
+                "Storage",
+                "Display",
+                "Connector",
+                "Input Device",
+                "Cooling",
+                "Display"
+        );
+
+        cmbCompatibleDevice.getItems().addAll(
+                "Laptop",
+                "Phone"
+        );
     }
 
     @FXML
@@ -99,6 +180,13 @@ public class SparePartsManagementConrtoller {
 
     @FXML
     void clearOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Sparepartsmanagement_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 

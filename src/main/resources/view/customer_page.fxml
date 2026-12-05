@@ -36,7 +36,7 @@
 
                 <Button maxWidth="Infinity" onAction="#repairManagementOnAction" styleClass="sidebar-button" text="⚒   Repair Management" />
 
-                <Button maxWidth="Infinity" onAction="#spairPartsManagementOnAction" styleClass="sidebar-button" text="▤   Spare Parts Management" />
+                <Button maxWidth="Infinity" onAction="#sparePartsManagementOnAction" styleClass="sidebar-button" text="▤   Spare Parts Management" />
 
                 <Button maxWidth="Infinity" onAction="#partsAllocationOnAction" styleClass="sidebar-button" text="✚   Repair Parts Allocation" />
 

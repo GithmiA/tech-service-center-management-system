@@ -1,12 +1,14 @@
 package model.dto;
 
+import java.math.BigDecimal;
+
 public class SparePartsDTO {
 
     private String partId;
     private String partName;
     private String category;
     private String  compatibleDevice;
-    private String unitPrice;
+    private BigDecimal unitPrice;
     private String stockQuantity;
     private String reorderLevel;
 
@@ -45,11 +47,11 @@ public class SparePartsDTO {
         this.compatibleDevice = compatibleDevice;
     }
 
-    public String getUnitPrice() {
+    public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(String unitPrice) {
+    public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
 

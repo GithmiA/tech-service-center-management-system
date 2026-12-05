@@ -1,5 +1,6 @@
 package service;
 
+import model.dto.SparePartsDTO;
 import ropository.SparePartsManagementRepository;
 
 public class SparePartsManagementService {
@@ -21,5 +22,10 @@ public class SparePartsManagementService {
         }
         return "false";
 
+    }
+
+    public void saveSparePartsDetails(SparePartsDTO sparePartsDTO) {
+
+        repository.saveSpareDetails(sparePartsDTO);
     }
 }

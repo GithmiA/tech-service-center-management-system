@@ -344,7 +344,7 @@ public class CustomerController {
     }
 
     @FXML
-    public void spairPartsManagementOnAction(ActionEvent event) {
+    public void sparePartsManagementOnAction(ActionEvent event) {
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
             stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Sparepartsmanagement_page.fxml"))));

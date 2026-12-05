@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "Spareparts")
 public class SparePartsEntity {
@@ -20,7 +22,7 @@ public class SparePartsEntity {
     @Column(name = "compatibleDevice")
     private String compatibleDevice;
     @Column(name = "unitPrice")
-    private String unitPrice;
+    private BigDecimal unitPrice;
     @Column(name = "stockQuantity")
     private String stockQuantity;
     @Column(name = "reorderLevel")
@@ -29,7 +31,7 @@ public class SparePartsEntity {
     public SparePartsEntity() {
     }
 
-    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, String unitPrice, String stockQuantity, String reorderLevel) {
+    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, BigDecimal unitPrice, String stockQuantity, String reorderLevel) {
         this.partId = partId;
         this.partName = partName;
         this.category = category;
@@ -71,11 +73,11 @@ public class SparePartsEntity {
         this.compatibleDevice = compatibleDevice;
     }
 
-    public String getUnitPrice() {
+    public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(String unitPrice) {
+    public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
 
