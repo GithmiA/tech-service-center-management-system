@@ -212,7 +212,7 @@
                             <ColumnConstraints percentWidth="50" />
                         </columnConstraints>
 
-                        <Button maxWidth="Infinity" onAction="#addPartOnAction" styleClass="save-button" text="＋  Save Part" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Button maxWidth="Infinity" onAction="#savePartOnAction" styleClass="save-button" text="＋  Save Part" GridPane.columnIndex="0" GridPane.rowIndex="0" />
 
                         <Button maxWidth="Infinity" onAction="#updatePartOnAction" styleClass="update-button" text="✎  Update" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
