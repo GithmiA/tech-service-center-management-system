@@ -1,10 +1,13 @@
 package ropository;
 
 import model.dto.SparePartsDTO;
+import model.entity.CustomerEntity;
 import model.entity.SparePartsEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import ropository.db.HibernateUtil;
+
+import java.util.List;
 
 public class SparePartsManagementRepository {
 
@@ -48,6 +51,16 @@ public class SparePartsManagementRepository {
             }
             throw new RuntimeException("Spare Parts Added Failed!",e);
         }
+
+    }
+
+    public List<SparePartsEntity> getTableDetails() {
+
+        String HQL = "FROM SparePartsEntity";
+
+        List<SparePartsEntity> sparePartsEntityList = session.createQuery(HQL,SparePartsEntity.class).getResultList();
+
+        return sparePartsEntityList;
 
     }
 }

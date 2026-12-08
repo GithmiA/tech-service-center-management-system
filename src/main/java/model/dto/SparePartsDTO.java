@@ -9,8 +9,9 @@ public class SparePartsDTO {
     private String category;
     private String  compatibleDevice;
     private BigDecimal unitPrice;
-    private String stockQuantity;
-    private String reorderLevel;
+    private Integer stockQuantity;
+    private Integer reorderLevel;
+    private String status;
 
     public SparePartsDTO() {
     }
@@ -55,19 +56,27 @@ public class SparePartsDTO {
         this.unitPrice = unitPrice;
     }
 
-    public String getStockQuantity() {
+    public Integer getStockQuantity() {
         return stockQuantity;
     }
 
-    public void setStockQuantity(String stockQuantity) {
+    public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
     }
 
-    public String getReorderLevel() {
+    public Integer getReorderLevel() {
         return reorderLevel;
     }
 
-    public void setReorderLevel(String reorderLevel) {
+    public void setReorderLevel(Integer reorderLevel) {
         this.reorderLevel = reorderLevel;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

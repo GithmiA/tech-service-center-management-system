@@ -3,10 +3,14 @@ package controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import model.dto.SparePartsDTO;
 import service.SparePartsManagementService;
@@ -23,37 +27,37 @@ public class SparePartsManagementConrtoller {
     private ComboBox<String> cmbCompatibleDevice;
 
     @FXML
-    private TableColumn<?, ?> colAction;
+    private TableColumn<SparePartsDTO,Void> colAction;
 
     @FXML
-    private TableColumn<?, ?> colCategory;
+    private TableColumn<SparePartsDTO, String> colCategory;
 
     @FXML
-    private TableColumn<?, ?> colDevice;
+    private TableColumn<SparePartsDTO, String> colDevice;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<SparePartsDTO, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<SparePartsDTO, String> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colReorderLevel;
+    private TableColumn<SparePartsDTO, String> colReorderLevel;
 
     @FXML
-    private TableColumn<?, ?> colStatus;
+    private TableColumn<SparePartsDTO, String> colStatus;
 
     @FXML
-    private TableColumn<?, ?> colStockQuantity;
+    private TableColumn<SparePartsDTO, String> colStockQuantity;
 
     @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<SparePartsDTO, String> colUnitPrice;
 
     @FXML
     private Label lblTotalParts;
 
     @FXML
-    private TableView<?> tblSpareParts;
+    private TableView<SparePartsDTO> tblSpareParts;
 
     @FXML
     private TextField txtPartId;
@@ -124,8 +128,8 @@ public class SparePartsManagementConrtoller {
             sparePartsDTO.setCategory(category);
             sparePartsDTO.setCompatibleDevice(compatibleDevice);
             sparePartsDTO.setUnitPrice(unitprice);
-            sparePartsDTO.setStockQuantity(stockquantity);
-            sparePartsDTO.setReorderLevel(reorderlevel);
+            sparePartsDTO.setStockQuantity(Integer.valueOf(stockquantity));
+            sparePartsDTO.setReorderLevel(Integer.valueOf(reorderlevel));
 
             service.saveSparePartsDetails(sparePartsDTO);
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -149,6 +153,15 @@ public class SparePartsManagementConrtoller {
     @FXML
     public void initialize() {
 
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colDevice.setCellValueFactory(new PropertyValueFactory<>("compatibleDevice"));
+        colReorderLevel.setCellValueFactory(new PropertyValueFactory<>("reorderLevel"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        colStockQuantity.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
+
         cmbCategory.getItems().addAll(
                 "Battery",
                 "Memory",
@@ -164,6 +177,68 @@ public class SparePartsManagementConrtoller {
                 "Laptop",
                 "Phone"
         );
+
+        setUpActionColumn();
+        tblSpareParts.setItems(service.loadTable());
+    }
+
+    private void setUpActionColumn() {
+        colAction.setCellFactory(column -> new TableCell<SparePartsDTO,Void>(){
+
+            private final Button updateButton = new Button("Update");
+            private final Button deleteButton = new Button("Delete");
+            private final Button viewButton = new Button("View");
+
+            private final HBox topButton = new HBox(5);
+            private final HBox bottomButton = new HBox(5);
+            private  final VBox buttons = new VBox(5);
+
+            {
+
+                topButton.getChildren().addAll(updateButton,deleteButton);
+                bottomButton.getChildren().addAll(viewButton);
+
+                updateButton.setStyle(
+                        "-fx-background-color: #0D6EFD;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                deleteButton.setStyle(
+                        "-fx-background-color: #DC3545;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                viewButton.setStyle(
+                        "-fx-background-color: #05ED09;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+                buttons.getChildren().addAll(topButton,bottomButton);
+                buttons.setAlignment(Pos.CENTER);
+                bottomButton.setAlignment(Pos.CENTER);
+
+                updateButton.setMaxWidth(Double.MAX_VALUE);
+                deleteButton.setMaxWidth(Double.MAX_VALUE);
+                viewButton.setMaxWidth(Double.MAX_VALUE);
+
+                updateButton.setOnAction(event -> {
+                    SparePartsDTO sparePartsDTO1 = getTableView().getItems().get(getIndex());
+
+                    txtPartId.setText(sparePartsDTO1.getPartId());
+                    txtPartName.setText(sparePartsDTO1.getPartName());
+                    colCategory.setText(sparePartsDTO1.getCategory());
+                    colDevice.setText(sparePartsDTO1.getCompatibleDevice());
+                    txtUnitPrice.setText(sparePartsDTO1.getUnitPrice());
+
+                });
+            }
+        });
+
     }
 
     @FXML

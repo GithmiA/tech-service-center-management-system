@@ -24,14 +24,14 @@ public class SparePartsEntity {
     @Column(name = "unitPrice")
     private BigDecimal unitPrice;
     @Column(name = "stockQuantity")
-    private String stockQuantity;
+    private Integer stockQuantity;
     @Column(name = "reorderLevel")
-    private String reorderLevel;
+    private Integer reorderLevel;
 
     public SparePartsEntity() {
     }
 
-    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, BigDecimal unitPrice, String stockQuantity, String reorderLevel) {
+    public SparePartsEntity(String partId, String partName, String category, String compatibleDevice, BigDecimal unitPrice, Integer stockQuantity, Integer reorderLevel) {
         this.partId = partId;
         this.partName = partName;
         this.category = category;
@@ -81,19 +81,19 @@ public class SparePartsEntity {
         this.unitPrice = unitPrice;
     }
 
-    public String getStockQuantity() {
+    public Integer getStockQuantity() {
         return stockQuantity;
     }
 
-    public void setStockQuantity(String stockQuantity) {
+    public void setStockQuantity(Integer stockQuantity) {
         this.stockQuantity = stockQuantity;
     }
 
-    public String getReorderLevel() {
+    public Integer getReorderLevel() {
         return reorderLevel;
     }
 
-    public void setReorderLevel(String reorderLevel) {
+    public void setReorderLevel(Integer reorderLevel) {
         this.reorderLevel = reorderLevel;
     }
 }

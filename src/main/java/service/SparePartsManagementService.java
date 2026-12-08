@@ -1,7 +1,13 @@
 package service;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import model.dto.CustomerDTO;
 import model.dto.SparePartsDTO;
+import model.entity.SparePartsEntity;
 import ropository.SparePartsManagementRepository;
+
+import java.util.List;
 
 public class SparePartsManagementService {
 
@@ -27,5 +33,32 @@ public class SparePartsManagementService {
     public void saveSparePartsDetails(SparePartsDTO sparePartsDTO) {
 
         repository.saveSpareDetails(sparePartsDTO);
+    }
+
+    public ObservableList<SparePartsDTO> loadTable() {
+
+        ObservableList<SparePartsDTO> partsDTOS = FXCollections.observableArrayList();
+
+       List<SparePartsEntity> sparePartsEntityList = repository.getTableDetails();
+
+       for (SparePartsEntity sparePartsEntity : sparePartsEntityList) {
+           SparePartsDTO sparePartsDTO = new SparePartsDTO();
+           sparePartsDTO.setPartId(sparePartsEntity.getPartId());
+           sparePartsDTO.setPartName(sparePartsEntity.getPartName());
+           sparePartsDTO.setCategory(sparePartsEntity.getCategory());
+           sparePartsDTO.setCompatibleDevice(sparePartsEntity.getCompatibleDevice());
+           sparePartsDTO.setUnitPrice(sparePartsEntity.getUnitPrice());
+           sparePartsDTO.setStockQuantity(sparePartsEntity.getStockQuantity());
+           sparePartsDTO.setReorderLevel(sparePartsEntity.getReorderLevel());
+                   if (sparePartsEntity.getStockQuantity() == 0) {
+                       sparePartsDTO.setStatus("Out of Stock");
+                   } else if (sparePartsEntity.getStockQuantity() > sparePartsEntity.getReorderLevel()) {
+                       sparePartsDTO.setStatus("In Stock");
+                   }else {
+                       sparePartsDTO.setStatus("Low Stock");
+                   }
+                partsDTOS.add(sparePartsDTO);
+       }
+       return partsDTOS;
     }
 }
