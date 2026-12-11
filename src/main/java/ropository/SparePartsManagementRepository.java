@@ -63,4 +63,53 @@ public class SparePartsManagementRepository {
         return sparePartsEntityList;
 
     }
+
+    public boolean updateDetails(SparePartsDTO sparePartsDTO) {
+
+        String HQL = "FROM SparePartsEntity m WHERE m.partId = :partId";
+
+        Transaction transaction = session.beginTransaction();
+
+        try {
+
+           SparePartsEntity sparePartsEntity = session.createQuery(HQL, SparePartsEntity.class)
+                    .setParameter("partId",sparePartsDTO.getPartId())
+                    .uniqueResult();
+           if (sparePartsEntity != null) {
+               sparePartsEntity.setPartName( sparePartsDTO.getPartName());
+               sparePartsEntity.setCategory(sparePartsDTO.getCategory());
+               sparePartsEntity.setCompatibleDevice(sparePartsDTO.getCompatibleDevice());
+               sparePartsEntity.setUnitPrice(sparePartsDTO.getUnitPrice());
+               sparePartsEntity.setStockQuantity(sparePartsDTO.getStockQuantity());
+               sparePartsEntity.setReorderLevel(sparePartsDTO.getReorderLevel());
+               transaction.commit();
+               return true;
+           }
+            transaction.rollback();
+            return false;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Spare Parts Update failed!",e);
+        }
+    }
+
+    public boolean saveStockParts(SparePartsDTO sparePartsDTO) {
+        String HQL = "FROM SparePartsEntity m WHERE m.partId = :partId";
+
+        Transaction transaction = session.beginTransaction();
+        try {
+            SparePartsEntity sparePartsEntity = session.createQuery(HQL,SparePartsEntity.class)
+                    .setParameter("partId",sparePartsDTO.getPartId())
+                    .uniqueResult();
+            if (sparePartsEntity != null) {
+                sparePartsEntity.setStockQuantity(sparePartsDTO.getStockQuantity());
+                transaction.commit();
+                return true;
+            }
+            transaction.rollback();
+            return false;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

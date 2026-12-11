@@ -61,4 +61,17 @@ public class SparePartsManagementService {
        }
        return partsDTOS;
     }
+
+
+    public void updatePartsDetails(SparePartsDTO sparePartsDTO) {
+        repository.updateDetails(sparePartsDTO);
+    }
+
+    public boolean restockPart(SparePartsDTO sparePartsDTO) {
+
+        if (repository.saveStockParts(sparePartsDTO)) {
+            return true;
+        }
+        return false;
+    }
 }

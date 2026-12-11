@@ -134,7 +134,8 @@
 
                             <TextField fx:id="txtPartId" editable="false" promptText="Auto Generated" styleClass="text-field" HBox.hgrow="ALWAYS" />
 
-                            <Button onAction="#generatePartIdOnAction" styleClass="generate-button" text="⟳ Generate" />
+                            <Button fx:id="generateButton" onAction="#generatePartIdOnAction"
+                                    styleClass="generate-button" text="⟳ Generate"/>
 
                         </HBox>
 

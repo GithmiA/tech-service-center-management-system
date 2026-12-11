@@ -4,7 +4,6 @@ import model.dto.CustomerDTO;
 import model.entity.CustomerEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.query.Query;
 import ropository.db.HibernateUtil;
 
 import java.util.List;
