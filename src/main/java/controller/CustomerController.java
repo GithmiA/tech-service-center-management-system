@@ -336,7 +336,7 @@ public class CustomerController {
     public void repairManagementOnAction(ActionEvent event) {
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparemanagement_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -356,6 +356,13 @@ public class CustomerController {
 
     @FXML
     public void partsAllocationOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparepartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML

@@ -1,14 +1,14 @@
 package ropository;
 
-import model.dto.RepairDTO;
-import model.entity.RepairsEntity;
+import model.dto.RepareDTO;
+import model.entity.ReparesEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import ropository.db.HibernateUtil;
 
 import java.util.List;
 
-public class RepairManagementRepository {
+public class RepareManagementRepository {
 
     Session session = HibernateUtil.getSession();
 
@@ -29,7 +29,7 @@ public class RepairManagementRepository {
         }
     }
 
-    public boolean updateDetails(RepairDTO repairDTO) {
+    public boolean updateDetails(RepareDTO repairDTO) {
 
         String HQL = "FROM RepairsEntity r WHERE r.repairId = :repairId";
 
@@ -37,7 +37,7 @@ public class RepairManagementRepository {
 
         try {
 
-            RepairsEntity repairsEntity = session.createQuery(HQL, RepairsEntity.class)
+            ReparesEntity repairsEntity = session.createQuery(HQL, ReparesEntity.class)
                     .setParameter("repairId",repairDTO.getRepairId())
                     .uniqueResult();
 

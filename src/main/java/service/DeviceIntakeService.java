@@ -1,18 +1,16 @@
 package service;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import model.dto.CustomerDTO;
-import model.dto.RepairDTO;
+import model.dto.RepareDTO;
 import model.entity.CustomerEntity;
-import ropository.RepairRepository;
+import ropository.RepareRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DeviceIntakeService {
 
-    RepairRepository repairRepository = new RepairRepository();
+    RepareRepository repairRepository = new RepareRepository();
 
     public String generateRepairId(boolean b) {
 
@@ -51,7 +49,7 @@ public class DeviceIntakeService {
 
     }
 
-    public void registerDivice(RepairDTO repairDTO) {
+    public void registerDivice(RepareDTO repairDTO) {
 
         repairRepository.saveDevice(repairDTO);
     }

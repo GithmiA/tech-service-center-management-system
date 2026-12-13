@@ -1,6 +1,5 @@
 package controller;
 
-import com.sun.javafx.menu.MenuItemBase;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -439,7 +438,7 @@ public class SparePartsManagementConrtoller {
     void repairManagementOnAction(ActionEvent event) {
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparemanagement_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -449,8 +448,13 @@ public class SparePartsManagementConrtoller {
 
     @FXML
     void repairPartsAllocationOnAction(ActionEvent event) {
-
-
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparepartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML

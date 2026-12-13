@@ -1,64 +1,27 @@
-package model.entity;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+package model.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-@Entity
-@Table(name = "repairs")
-public class RepairsEntity {
+public class RepareDTO {
 
-    @Id
-    @Column(name = "repair_id")
     private String repairId;
-    @Column(name = "customer_id")
     private String customerId;
-    @Column(name = "device_type")
     private String deviceType;
-    @Column(name = "brand")
     private String brand;
-    @Column(name = "model")
     private String model;
-    @Column(name = "serial_number")
     private String serialNumber;
-    @Column(name = "reported_fault")
     private String reportedFault;
-    @Column(name = "received_date")
     private LocalDate receivedDate;
-    @Column(name = "estimated_completion_date")
     private LocalDate estimatedCompletionDate;
-    @Column(name = "technician")
     private String technician;
-    @Column(name = "estimatedservicecharge")
     private BigDecimal estimatedServiceCharge;
-    @Column(name = "status")
     private String status;
-    @Column(name = "diagnosis")
     private String diagnosis;
-    @Column(name = "technician_notes")
     private String technicianNotes;
+    private String customerName;
 
-
-    public RepairsEntity() {
-    }
-
-    public RepairsEntity(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, String reportedFault, LocalDate receivedDate, LocalDate estimatedCompletionDate, String technician, BigDecimal estimatedServiceCharge, String status) {
-        this.repairId = repairId;
-        this.customerId = customerId;
-        this.deviceType = deviceType;
-        this.brand = brand;
-        this.model = model;
-        this.serialNumber = serialNumber;
-        this.reportedFault = reportedFault;
-        this.receivedDate = receivedDate;
-        this.estimatedCompletionDate = estimatedCompletionDate;
-        this.technician = technician;
-        this.estimatedServiceCharge = estimatedServiceCharge;
-        this.status = status;
+    public RepareDTO() {
     }
 
     public String getRepairId() {
@@ -171,5 +134,13 @@ public class RepairsEntity {
 
     public void setTechnicianNotes(String technicianNotes) {
         this.technicianNotes = technicianNotes;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 }

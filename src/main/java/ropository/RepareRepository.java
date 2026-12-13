@@ -1,15 +1,15 @@
 package ropository;
 
-import model.dto.RepairDTO;
+import model.dto.RepareDTO;
 import model.entity.CustomerEntity;
-import model.entity.RepairsEntity;
+import model.entity.ReparesEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import ropository.db.HibernateUtil;
 
 import java.util.List;
 
-public class RepairRepository {
+public class RepareRepository {
 
     Session session = HibernateUtil.getSession();
 
@@ -36,14 +36,14 @@ public class RepairRepository {
         }
     }
 
-    public void saveDevice(RepairDTO repairDTO) {
+    public void saveDevice(RepareDTO repairDTO) {
 
         Transaction transaction = null;
 
         try {
             transaction = session.beginTransaction();
 
-            RepairsEntity repairsEntity = new RepairsEntity(
+            ReparesEntity repairsEntity = new ReparesEntity(
                     repairDTO.getRepairId(),
                     repairDTO.getCustomerId(),
                     repairDTO.getDeviceType(),

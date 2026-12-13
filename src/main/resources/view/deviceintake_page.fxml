@@ -45,6 +45,7 @@
                         styleClass="menu-button"/>
 
                 <Button text="✚   Repair Parts Allocation"
+                        onAction="#repairPartsAllocationOnAction"
                         styleClass="menu-button"/>
 
                 <Button text="▣   Invoice &amp; Payment"

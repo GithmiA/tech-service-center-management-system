@@ -9,8 +9,8 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-import model.dto.RepairDTO;
-import service.RepairManagementService;
+import model.dto.RepareDTO;
+import service.RepareManagementService;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -33,31 +33,31 @@ public class RepairManagementController {
     private TextField txtTechnician;
 
     @FXML
-    private TableColumn<RepairDTO, Void> colAction;
+    private TableColumn<RepareDTO, Void> colAction;
 
     @FXML
-    private TableColumn<RepairDTO, String> colCustomer;
+    private TableColumn<RepareDTO, String> colCustomer;
 
     @FXML
-    private TableColumn<RepairDTO, String> colDevice;
+    private TableColumn<RepareDTO, String> colDevice;
 
     @FXML
-    private TableColumn<RepairDTO, String> colReceivedDate;
+    private TableColumn<RepareDTO, String> colReceivedDate;
 
     @FXML
-    private TableColumn<RepairDTO, String> colRepairId;
+    private TableColumn<RepareDTO, String> colRepairId;
 
     @FXML
-    private TableColumn<RepairDTO, String> colStatus;
+    private TableColumn<RepareDTO, String> colStatus;
 
     @FXML
-    private TableColumn<RepairDTO, String> colTechnician;
+    private TableColumn<RepareDTO, String> colTechnician;
 
     @FXML
     private Label lblTotalRepairs;
 
     @FXML
-    private TableView<RepairDTO> tblRepairs;
+    private TableView<RepareDTO> tblRepairs;
 
     @FXML
     private TextField txtBrand;
@@ -89,8 +89,8 @@ public class RepairManagementController {
     @FXML
     private TextArea txtTechnicianNotes;
 
-    RepairManagementService repairManagementService = new RepairManagementService();
-    RepairDTO repairDTO = new RepairDTO();
+    RepareManagementService repairManagementService = new RepareManagementService();
+    RepareDTO repairDTO = new RepareDTO();
 
     @FXML
     public void initialize() {
@@ -148,7 +148,7 @@ public class RepairManagementController {
 
 
     private void setUpActionColumn() {
-        colAction.setCellFactory(cilumn ->new TableCell<RepairDTO,Void>(){
+        colAction.setCellFactory(cilumn ->new TableCell<RepareDTO,Void>(){
 
             private final Button viewButton = new Button("View");
             private final HBox button = new HBox(5);
@@ -163,7 +163,7 @@ public class RepairManagementController {
                 );
 
                 viewButton.setOnAction(event -> {
-                   RepairDTO repairDTO1 =  getTableView().getItems().get(getIndex());
+                   RepareDTO repairDTO1 =  getTableView().getItems().get(getIndex());
 
                    txtRepairId.setText(repairDTO1.getRepairId());
                    txtCustomerName.setText(repairDTO1.getCustomerName());
@@ -196,7 +196,7 @@ public class RepairManagementController {
 
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparemanagement_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -253,6 +253,13 @@ public class RepairManagementController {
 
     @FXML
     void partsAllocationOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparepartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
@@ -266,7 +273,7 @@ public class RepairManagementController {
 
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparemanagement_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import model.dto.CustomerDTO;
-import model.dto.RepairDTO;
+import model.dto.RepareDTO;
 import service.DeviceIntakeService;
 
 import java.io.IOException;
@@ -56,7 +56,7 @@ public class DeviceIntakeController {
     private Button generateButton;
 
     DeviceIntakeService deviceIntakeService = new DeviceIntakeService();
-    RepairDTO repairDTO = new RepairDTO();
+    RepareDTO repairDTO = new RepareDTO();
 
     @FXML
     void clearOnAction(ActionEvent event) {
@@ -241,7 +241,7 @@ public class DeviceIntakeController {
     public void repairManagementOnAction(ActionEvent event) {
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparemanagement_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -253,6 +253,16 @@ public class DeviceIntakeController {
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
             stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Sparepartsmanagement_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
+    }
+
+    public void repairPartsAllocationOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reparepartsallocation.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
