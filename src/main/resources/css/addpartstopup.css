@@ -1,0 +1,281 @@
+
+/* ==============================
+   POPUP ROOT
+================================ */
+.popup-root {
+    -fx-background-color: #edf3fc;
+    -fx-font-family: "Segoe UI";
+}
+
+.popup-content {
+    -fx-padding: 22 25 20 25;
+}
+
+/* ==============================
+   TITLE
+================================ */
+.title-icon {
+    -fx-font-size: 27px;
+    -fx-text-fill: #0879dc;
+}
+
+.popup-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12345b;
+}
+
+.popup-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #8290a3;
+}
+
+.repair-badge {
+    -fx-background-color: #e2efff;
+    -fx-background-radius: 8;
+    -fx-padding: 9 13 9 13;
+    -fx-text-fill: #0867c2;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ==============================
+   REPAIR INFORMATION
+================================ */
+.repair-info-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 13 16 13 16;
+    -fx-border-color: #e0e8f2;
+    -fx-border-radius: 12;
+}
+
+.info-heading {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8290a3;
+}
+
+.info-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17375b;
+}
+
+/* ==============================
+   INPUT CARD
+================================ */
+.input-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-padding: 16;
+    -fx-border-color: #dce6f3;
+    -fx-border-radius: 15;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #12345b;
+}
+
+.section-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: #0879dc;
+}
+
+/* ==============================
+   FORM FIELDS
+================================ */
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #193b61;
+}
+
+.input-field {
+    -fx-background-color: #f7f9fc;
+    -fx-border-color: #dce5f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #334b68;
+    -fx-pref-height: 42px;
+}
+
+.input-field:focused {
+    -fx-border-color: #1785e9;
+    -fx-background-color: white;
+}
+
+/* COMBOBOX */
+.combo-box.input-field {
+    -fx-padding: 3 8 3 8;
+}
+
+.combo-box.input-field .list-cell {
+    -fx-text-fill: #334b68;
+    -fx-font-size: 13px;
+}
+
+/* ==============================
+   AUTO VALUE LABELS
+================================ */
+.value-label {
+    -fx-background-color: #f0f5fc;
+    -fx-border-color: #dce5f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 11 10 11 10;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0965c2;
+    -fx-pref-height: 42px;
+}
+
+.line-total-label {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #087c54;
+}
+
+/* ==============================
+   ADD BUTTON
+================================ */
+.add-button {
+    -fx-background-color: #e3f0ff;
+    -fx-text-fill: #0965c2;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 11 20 11 20;
+    -fx-cursor: hand;
+}
+
+.add-button:hover {
+    -fx-background-color: #cce2ff;
+}
+
+/* ==============================
+   TABLE VIEW
+================================ */
+.parts-table {
+    -fx-background-color: white;
+    -fx-background-radius: 9;
+    -fx-border-color: #dce6f3;
+    -fx-border-radius: 9;
+    -fx-table-cell-border-color: transparent;
+}
+
+.parts-table .column-header-background {
+    -fx-background-color: #e7effb;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.parts-table .column-header {
+    -fx-background-color: #e7effb;
+    -fx-size: 43px;
+    -fx-border-color: transparent transparent #dce6f3 transparent;
+}
+
+.parts-table .column-header .label {
+    -fx-text-fill: #19395e;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.parts-table .table-cell {
+    -fx-padding: 10 7 10 7;
+    -fx-font-size: 12px;
+    -fx-text-fill: #34465b;
+    -fx-alignment: CENTER;
+    -fx-border-color: transparent transparent #edf0f5 transparent;
+}
+
+.parts-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 43px;
+}
+
+.parts-table .table-row-cell:odd {
+    -fx-background-color: #fafbfd;
+}
+
+.parts-table .table-row-cell:selected {
+    -fx-background-color: #e3efff;
+}
+
+.parts-table .placeholder .label {
+    -fx-text-fill: #8290a3;
+    -fx-font-size: 13px;
+}
+
+/* ==============================
+   COUNT LABEL
+================================ */
+.count-label {
+    -fx-background-color: #e5f0ff;
+    -fx-text-fill: #0965c2;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 12 7 12;
+    -fx-background-radius: 8;
+}
+
+/* ==============================
+   TOTAL CARD
+================================ */
+.total-card {
+    -fx-background-color: #eaf3ff;
+    -fx-background-radius: 12;
+    -fx-padding: 14 18 14 18;
+}
+
+.total-heading {
+    -fx-font-size: 12px;
+    -fx-text-fill: #526a85;
+}
+
+.total-value {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0879dc;
+}
+
+.total-cost {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #078457;
+}
+
+/* ==============================
+   FOOTER BUTTONS
+================================ */
+.cancel-button {
+    -fx-background-color: #edf2f8;
+    -fx-text-fill: #344b66;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-padding: 11 20 11 20;
+    -fx-cursor: hand;
+}
+
+.confirm-button {
+    -fx-background-color: #1478e8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-padding: 11 20 11 20;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #dce5f0;
+}
+
+.confirm-button:hover {
+    -fx-background-color: #0965c2;
+}

@@ -93,27 +93,29 @@
 .header {
     -fx-background-color: white;
     -fx-background-radius: 18;
-    -fx-padding: 18 25 18 25;
-    -fx-min-height: 98;
+    -fx-padding: 10 22 10 22;
+    -fx-min-height: 75px;
+    -fx-pref-height: 75px;
+    -fx-max-height: 75px;
     -fx-effect: dropshadow(
         gaussian, rgba(20,45,80,0.13), 10, 0, 0, 4
     );
 }
 
 .page-title {
-    -fx-font-size: 28px;
+    -fx-font-size: 25px;
     -fx-font-weight: bold;
     -fx-text-fill: #12345b;
 }
 
 .page-subtitle {
-    -fx-font-size: 14px;
+    -fx-font-size: 13px;
     -fx-text-fill: #78889e;
 }
 
 .home-icon,
 .form-header-icon {
-    -fx-font-size: 25px;
+    -fx-font-size: 23px;
     -fx-text-fill: #153e70;
 }
 
@@ -152,14 +154,14 @@
 .content-card {
     -fx-background-color: white;
     -fx-background-radius: 20;
-    -fx-padding: 23 20 20 20;
+    -fx-padding: 15 18 15 18;
     -fx-effect: dropshadow(
         gaussian, rgba(30,55,90,0.14), 10, 0, 0, 4
     );
 }
 
 .form-header-title {
-    -fx-font-size: 21px;
+    -fx-font-size: 19px;
     -fx-font-weight: bold;
     -fx-text-fill: #12345b;
 }
@@ -209,7 +211,9 @@
     -fx-fill: #a5afbc;
 }
 
-/* COMBO BOX */
+/* =====================================
+   COMBO BOX
+===================================== */
 .combo-box.input-field {
     -fx-padding: 0 8 0 8;
 }
@@ -257,7 +261,7 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-background-radius: 9;
-    -fx-padding: 12 16;
+    -fx-padding: 10 14;
     -fx-cursor: hand;
 }
 
@@ -296,21 +300,21 @@
 
 .customer-table .column-header {
     -fx-background-color: #e7effb;
-    -fx-size: 48px;
+    -fx-size: 38px;
     -fx-border-color: transparent transparent #dce6f3 transparent;
 }
 
 .customer-table .column-header .label {
     -fx-text-fill: #19395e;
-    -fx-font-size: 13px;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
     -fx-alignment: CENTER;
     -fx-wrap-text: true;
 }
 
 .customer-table .table-cell {
-    -fx-padding: 12 7 12 7;
-    -fx-font-size: 13px;
+    -fx-padding: 5 7 5 7;
+    -fx-font-size: 12px;
     -fx-text-fill: #34465b;
     -fx-alignment: CENTER;
     -fx-border-color: transparent transparent #edf0f5 transparent;
@@ -318,7 +322,7 @@
 
 .customer-table .table-row-cell {
     -fx-background-color: white;
-    -fx-cell-size: 48px;
+    -fx-cell-size: 34px;
 }
 
 .customer-table .table-row-cell:odd {
@@ -344,11 +348,11 @@
 .allocation-summary {
     -fx-background-color: #f0f6ff;
     -fx-background-radius: 12;
-    -fx-padding: 14 16;
+    -fx-padding: 10 14;
 }
 
 .total-label {
-    -fx-font-size: 14px;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: #264565;
 }
@@ -360,7 +364,7 @@
 }
 
 .total-cost {
-    -fx-font-size: 18px;
+    -fx-font-size: 17px;
     -fx-font-weight: bold;
     -fx-text-fill: #07865a;
 }
@@ -371,7 +375,7 @@
 .footer {
     -fx-background-color: white;
     -fx-background-radius: 12;
-    -fx-padding: 13 20 13 20;
+    -fx-padding: 10 20 10 20;
     -fx-effect: dropshadow(
         gaussian, rgba(20,45,80,0.10), 7, 0, 0, 2
     );

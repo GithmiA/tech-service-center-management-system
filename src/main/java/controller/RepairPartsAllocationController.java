@@ -2,47 +2,47 @@ package controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+import model.dto.RepairAllocationDTO;
 import model.dto.RepairPartsDTO;
 import service.RepairPartsAllocationService;
 
-public class RepairPartsAllocationController {
+import java.io.IOException;
 
-    @FXML
-    private Button btnAddPart;
+public class RepairPartsAllocationController {
 
     @FXML
     private Button btnConfirmAllocation;
 
     @FXML
-    private ComboBox<?> cmbRepairId;
+    private Button btnRefresh;
 
     @FXML
-    private ComboBox<?> cmbSparePart;
+    private TableColumn<RepairAllocationDTO, String> colCustomer;
 
     @FXML
-    private TableColumn<?, ?> colCustomer;
-
-    @FXML
-    private TableColumn<?, ?> colDevice;
+    private TableColumn<RepairAllocationDTO, String> colDevice;
 
     @FXML
     private TableColumn<?, ?> colLineTotal;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<RepairAllocationDTO, String> colPartId;
 
     @FXML
     private TableColumn<?, ?> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colPartsCount;
+    private TableColumn<RepairAllocationDTO, String> colPartsCount;
 
     @FXML
     private TableColumn<?, ?> colQuantity;
@@ -51,10 +51,10 @@ public class RepairPartsAllocationController {
     private TableColumn<?, ?> colRemoveAction;
 
     @FXML
-    private TableColumn<?, ?> colRepairId;
+    private TableColumn<RepairAllocationDTO, String> colRepairId;
 
     @FXML
-    private TableColumn<?, ?> colTotalCost;
+    private TableColumn<RepairAllocationDTO, String> colTotalCost;
 
     @FXML
     private TableColumn<?, ?> colUnitPrice;
@@ -72,36 +72,23 @@ public class RepairPartsAllocationController {
     private TableView<?> tblAllocatedParts;
 
     @FXML
-    private TableView<?> tblRepairAllocations;
-
-    @FXML
-    private TextField txtAvailableStock;
-
-    @FXML
-    private TextField txtQuantity;
+    private TableView<RepairAllocationDTO> tblRepairAllocations;
 
     @FXML
     private TextField txtSearchParts;
-
-    @FXML
-    private TextField txtUnitPrice;
 
     RepairPartsAllocationService service = new RepairPartsAllocationService();
     RepairPartsDTO repairPartsDTO = new RepairPartsDTO();
 
     @FXML
     public void initialize() {
-        colPartId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
+        colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("fullName"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
         colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
         colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
 
-        service.loadTable();
-    }
-
-    @FXML
-    void addPartOnAction(ActionEvent event) {
+        tblRepairAllocations.setItems(service.loadTable());
 
     }
 
@@ -112,22 +99,51 @@ public class RepairPartsAllocationController {
 
     @FXML
     void customerOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/customer_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
     @FXML
     void dashboardOnAction(ActionEvent event) {
 
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/maindashboard_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
+
     }
 
     @FXML
     void deviceIntakeOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/deviceintake_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
     @FXML
     void logoutOnAction(ActionEvent event) {
 
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/login_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML
@@ -137,6 +153,13 @@ public class RepairPartsAllocationController {
 
     @FXML
     void refreshOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairpartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
@@ -147,6 +170,13 @@ public class RepairPartsAllocationController {
 
     @FXML
     void repairManagementOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairmanagement_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
@@ -157,6 +187,13 @@ public class RepairPartsAllocationController {
 
     @FXML
     void spairPartsManagementOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/Sparepartsmanagement_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
