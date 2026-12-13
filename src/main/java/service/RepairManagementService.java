@@ -2,29 +2,29 @@ package service;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.dto.RepareDTO;
-import model.entity.ReparesEntity;
-import ropository.RepareManagementRepository;
+import model.dto.RepairDTO;
+import model.entity.RepairEntity;
+import ropository.RepairManagementRepository;
 
 import java.util.List;
 
-public class RepareManagementService {
+public class RepairManagementService {
 
-    RepareManagementRepository repairManagementRepository = new RepareManagementRepository();
+    RepairManagementRepository repairManagementRepository = new RepairManagementRepository();
 
-    public ObservableList<RepareDTO> loadTable() {
+    public ObservableList<RepairDTO> loadTable() {
 
        List<Object[]> results = repairManagementRepository.getAllRepairs();
 
-        ObservableList<RepareDTO> repairDTOList = FXCollections.observableArrayList();
+        ObservableList<RepairDTO> repairDTOList = FXCollections.observableArrayList();
 
         for (Object[] row : results) {
 
-            ReparesEntity repairsEntity = (ReparesEntity) row[0];
+            RepairEntity repairsEntity = (RepairEntity) row[0];
 
             String customerName = (String) row[1];
 
-            RepareDTO repairDTO = new RepareDTO();
+            RepairDTO repairDTO = new RepairDTO();
 
             repairDTO.setRepairId(repairsEntity.getRepairId());
             repairDTO.setCustomerName(customerName);
@@ -45,7 +45,7 @@ public class RepareManagementService {
         return repairDTOList;
     }
 
-    public boolean updateRepairDevice(RepareDTO repairDTO) {
+    public boolean updateRepairDevice(RepairDTO repairDTO) {
 
         return repairManagementRepository.updateDetails(repairDTO);
     }

@@ -1,16 +1,16 @@
 package service;
 
 import model.dto.CustomerDTO;
-import model.dto.RepareDTO;
+import model.dto.RepairDTO;
 import model.entity.CustomerEntity;
-import ropository.RepareRepository;
+import ropository.RepairRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DeviceIntakeService {
 
-    RepareRepository repairRepository = new RepareRepository();
+    RepairRepository repairRepository = new RepairRepository();
 
     public String generateRepairId(boolean b) {
 
@@ -49,7 +49,7 @@ public class DeviceIntakeService {
 
     }
 
-    public void registerDivice(RepareDTO repairDTO) {
+    public void registerDivice(RepairDTO repairDTO) {
 
         repairRepository.saveDevice(repairDTO);
     }
