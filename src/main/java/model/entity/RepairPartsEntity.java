@@ -1,14 +1,26 @@
 package model.entity;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 
+@Entity
+@Table(name = "repair_parts")
 public class RepairPartsEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "repair_parts_id")
     private Integer repairPartsId;
+    @Column(name = "repair_id")
     private String repairId;
+    @Column(name = "part_id")
     private String partId;
+    @Column(name = "quantity")
     private Integer quantity;
+    @Column(name = "unit_price")
     private BigDecimal unitPrice;
+    @Column(name = "line_total")
     private BigDecimal lineTotal;
 
     public RepairPartsEntity() {

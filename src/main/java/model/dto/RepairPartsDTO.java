@@ -10,6 +10,8 @@ public class RepairPartsDTO {
     private Integer quantity;
     private BigDecimal unitPrice;
     private BigDecimal lineTotal;
+    private BigDecimal totalCost;
+    private Integer partsCount;
 
     public RepairPartsDTO() {
     }
@@ -60,5 +62,21 @@ public class RepairPartsDTO {
 
     public void setLineTotal(BigDecimal lineTotal) {
         this.lineTotal = lineTotal;
+    }
+
+    public BigDecimal getTotalCost() {
+        return totalCost;
+    }
+
+    public void setTotalCost(BigDecimal totalCost) {
+        this.totalCost = totalCost;
+    }
+
+    public Integer getPartsCount() {
+        return partsCount;
+    }
+
+    public void setPartsCount(Integer partsCount) {
+        this.partsCount = partsCount;
     }
 }

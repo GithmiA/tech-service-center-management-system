@@ -15,7 +15,7 @@ public class RepairManagementRepository {
     public List<Object[]> getAllRepairs() {
 
         String HQL = "SELECT r, c.fullName\n" +
-                "    FROM RepairsEntity r\n" +
+                "    FROM RepairEntity r\n" +
                 "    JOIN CustomerEntity c\n" +
                 "    ON r.customerId = c.customerId";
 
@@ -31,7 +31,7 @@ public class RepairManagementRepository {
 
     public boolean updateDetails(RepairDTO repairDTO) {
 
-        String HQL = "FROM RepairsEntity r WHERE r.repairId = :repairId";
+        String HQL = "FROM RepairEntity r WHERE r.repairId = :repairId";
 
         Transaction transaction = session.beginTransaction();
 

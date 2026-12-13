@@ -8,6 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import model.dto.RepairPartsDTO;
+import service.RepairPartsAllocationService;
 
 public class RepairPartsAllocationController {
 
@@ -82,6 +85,20 @@ public class RepairPartsAllocationController {
 
     @FXML
     private TextField txtUnitPrice;
+
+    RepairPartsAllocationService service = new RepairPartsAllocationService();
+    RepairPartsDTO repairPartsDTO = new RepairPartsDTO();
+
+    @FXML
+    public void initialize() {
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
+        colCustomer.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
+        colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
+        colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
+
+        service.loadTable();
+    }
 
     @FXML
     void addPartOnAction(ActionEvent event) {
