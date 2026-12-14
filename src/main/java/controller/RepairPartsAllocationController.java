@@ -4,16 +4,17 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.dto.RepairAllocationDTO;
+import model.dto.RepairDTO;
 import model.dto.RepairPartsDTO;
+import service.AddPartsService;
 import service.RepairPartsAllocationService;
 
 import java.io.IOException;
@@ -60,7 +61,7 @@ public class RepairPartsAllocationController {
     private TableColumn<?, ?> colUnitPrice;
 
     @FXML
-    private TableColumn<?, ?> colViewAction;
+    private TableColumn<RepairAllocationDTO,Void> colViewAction;
 
     @FXML
     private Label lblTotalCost;
@@ -79,16 +80,84 @@ public class RepairPartsAllocationController {
 
     RepairPartsAllocationService service = new RepairPartsAllocationService();
     RepairPartsDTO repairPartsDTO = new RepairPartsDTO();
+    AddPartsService addPartsService = new AddPartsService();
 
     @FXML
     public void initialize() {
         colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("fullName"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
-        colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
-        colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
+        //colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
+        //colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
 
+        setupActionColumn();
         tblRepairAllocations.setItems(service.loadTable());
+
+    }
+
+    private void setupActionColumn() {
+
+        colViewAction.setCellFactory(column -> new TableCell<RepairAllocationDTO,Void>(){
+
+            private final Button addButton = new Button("Add Parts");
+            private final Button viewButton = new Button("View");
+
+            private final HBox button = new HBox(5);
+            {
+                button.getChildren().addAll(addButton,viewButton);
+
+                viewButton.setStyle(
+                        "-fx-background-color: #0D6EFD;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                addButton.setStyle(
+                        "-fx-background-color: #0D6EFD;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                addButton.setOnAction(event -> {
+
+                    RepairAllocationDTO repairAllocationDTO = getTableView().getItems().get(getIndex());
+
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/view/addpartstopup_page.fxml")
+                        );
+
+                        Parent root = loader.load();
+
+                        AddPartsController controller = loader.getController();
+
+                        controller.addSpareParts(repairAllocationDTO);
+
+                        Stage stage = new Stage();
+                        stage.setScene(new Scene(root));
+                        stage.setTitle("Add Spare Parts");
+
+                        stage.initModality(Modality.APPLICATION_MODAL);
+                        stage.showAndWait();
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
+                });
+            }
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+                if(empty){
+                    setGraphic(null);
+                }else {
+                    setGraphic(button);
+                }
+            }
+        });
 
     }
 

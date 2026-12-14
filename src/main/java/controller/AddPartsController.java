@@ -1,13 +1,23 @@
 package controller;
 
+import javafx.beans.value.ObservableValue;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import javafx.util.Callback;
+import model.dto.CustomerDTO;
+import model.dto.RepairAllocationDTO;
+import model.dto.RepairPartsDTO;
+import model.dto.SparePartsDTO;
+import service.AddPartsService;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 public class AddPartsController {
 
@@ -21,25 +31,25 @@ public class AddPartsController {
     private Button btnConfirmAllocation;
 
     @FXML
-    private ComboBox<?> cmbSparePart;
+    private ComboBox<SparePartsDTO> cmbSparePart;
 
     @FXML
-    private TableColumn<?, ?> colAction;
+    private TableColumn<RepairPartsDTO, Void> colAction;
 
     @FXML
-    private TableColumn<?, ?> colLineTotal;
+    private TableColumn<RepairPartsDTO, String> colLineTotal;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<RepairPartsDTO, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<RepairPartsDTO, String> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colQuantity;
+    private TableColumn<RepairPartsDTO, String> colQuantity;
 
     @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<RepairPartsDTO, String> colUnitPrice;
 
     @FXML
     private Label lblAvailableStock;
@@ -69,24 +79,227 @@ public class AddPartsController {
     private Label lblUnitPrice;
 
     @FXML
-    private TableView<?> tblSelectedParts;
+    private TableView<RepairPartsDTO> tblSelectedParts;
 
     @FXML
     private TextField txtQuantity;
 
+    AddPartsService addPartsService = new AddPartsService();
+
+    ObservableList<RepairPartsDTO> repairDTOS = FXCollections.observableArrayList();
+    Integer currentStock;
+    BigDecimal total = BigDecimal.ZERO;
+    Integer rowcount;
+
     @FXML
     void addPartOnAction(ActionEvent event) {
+
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colLineTotal.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
+
+        setUpActionColumn();
+
+        try {
+
+            if (cmbSparePart.getValue() == null ||
+                    txtQuantity.getText().isBlank()) {
+
+                new Alert(Alert.AlertType.WARNING,
+                        "Please select a spare part and enter quantity!")
+                        .showAndWait();
+
+                return;
+            }
+
+            Integer quantity = Integer.parseInt(txtQuantity.getText());
+
+            if (quantity <= 0) {
+
+                new Alert(Alert.AlertType.WARNING,
+                        "Quantity must be greater than zero!")
+                        .showAndWait();
+
+                return;
+            }
+
+            String partId = cmbSparePart.getValue().getPartId();
+            String partName = cmbSparePart.getValue().getPartName();
+            BigDecimal unitPrice = new BigDecimal(lblUnitPrice.getText());
+            BigDecimal lineTotal = new BigDecimal(lblLineTotal.getText());
+            Integer availableStock =Integer.parseInt(lblAvailableStock.getText());
+
+
+            if (quantity > availableStock) {
+
+                new Alert(Alert.AlertType.WARNING,
+                        "Insufficient stock available!")
+                        .showAndWait();
+
+                return;
+            }
+
+                RepairPartsDTO repairPartsDTO = new RepairPartsDTO();
+
+                currentStock = availableStock - quantity;
+
+                repairPartsDTO.setPartId(partId);
+                repairPartsDTO.setPartName(partName);
+                repairPartsDTO.setQuantity(quantity);
+                repairPartsDTO.setUnitPrice(unitPrice);
+                repairPartsDTO.setLineTotal(lineTotal);
+                repairPartsDTO.setCurrentStock(currentStock);
+            System.out.println(currentStock);
+
+                repairDTOS.add(repairPartsDTO);
+
+                tblSelectedParts.setItems(repairDTOS);
+
+                clearSparePartDetails();
+
+                rowcount = tblSelectedParts.getItems().size();
+
+            lblTotalParts.setText(rowcount.toString());
+            calculateTotalCost();
+
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.ERROR,
+                    "Please enter valid numbers!").showAndWait();
+        }
+
+    }
+
+    private void clearSparePartDetails() {
+
+        cmbSparePart.getSelectionModel().clearSelection();
+        lblAvailableStock.setText("0");
+        lblUnitPrice.setText("0.00");
+        txtQuantity.clear();
+        lblLineTotal.setText("0.00");
+
+    }
+
+    private void setUpActionColumn() {
+
+        colAction.setCellFactory(column -> new TableCell<RepairPartsDTO,Void>(){
+
+            private final Button removeButton = new Button("Remove");
+            private  final VBox buttons = new VBox(5);
+
+            {
+             buttons.getChildren().addAll(removeButton);
+
+                removeButton.setStyle(
+                        "-fx-background-color: #DC3545;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+                removeButton.setOnAction(event -> {
+                    RepairPartsDTO repairPartsDTO = getTableView().getItems().get(getIndex());
+                    repairDTOS.remove(repairPartsDTO);
+                    calculateTotalCost();
+                    rowcount = rowcount - 1;
+                    lblTotalParts.setText(rowcount.toString());
+                    currentStock = repairPartsDTO.getCurrentStock() + repairPartsDTO.getQuantity();
+                });
+            }
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+                if(empty){
+                    setGraphic(null);
+                }else {
+                    setGraphic(buttons);
+                }
+            }
+        });
 
     }
 
     @FXML
     void cancelOnAction(ActionEvent event) {
-
+        Stage stage = (Stage) btnCancel.getScene().getWindow();
+        stage.close();
     }
 
     @FXML
     void confirmAllocationOnAction(ActionEvent event) {
 
+        addPartsService.saveSparePartsDetails(repairDTOS);
+
     }
 
+    public void addSpareParts(RepairAllocationDTO repairAllocationDTO) {
+        lblRepairId.setText(repairAllocationDTO.getRepairId());
+        lblCustomerName.setText(repairAllocationDTO.getFullName());
+        lblDevice.setText(repairAllocationDTO.getDeviceType());
+
+        List<SparePartsDTO> sparePartsDTOS = addPartsService.getAllSpareParts();
+
+        cmbSparePart.setItems(FXCollections.observableArrayList(sparePartsDTOS));
+
+        txtQuantity.textProperty().addListener((observable, oldValue, newValue) -> {
+
+            calculateLineTotal();
+        });
+    }
+
+    private void calculateLineTotal() {
+
+        try {
+
+            if (txtQuantity.getText() == null ||
+                    txtQuantity.getText().isBlank() ||
+                    lblUnitPrice.getText() == null ||
+                    lblUnitPrice.getText().isBlank()) {
+
+                lblLineTotal.setText("0.00");
+                return;
+            }
+
+            int quantity = Integer.parseInt(txtQuantity.getText());
+
+            BigDecimal unitPrice =
+                    new BigDecimal(lblUnitPrice.getText());
+
+            BigDecimal linetotal = addPartsService.calculateLineTotal(quantity,unitPrice);
+
+            lblLineTotal.setText(linetotal.toString());
+
+        } catch (NumberFormatException e) {
+
+            lblLineTotal.setText("0.00");
+        }
+    }
+
+    @FXML
+    void sparePartsOnAction(ActionEvent event) {
+
+        if (cmbSparePart.getValue() == null) {
+
+            lblAvailableStock.setText("0");
+            lblUnitPrice.setText("0.00");
+            lblLineTotal.setText("0.00");
+
+            return;
+        }
+
+       SparePartsDTO sparePartsDTO = addPartsService.getSpareParts(cmbSparePart.getValue().getPartId());
+
+       lblAvailableStock.setText(sparePartsDTO.getStockQuantity().toString());
+       lblUnitPrice.setText(sparePartsDTO.getUnitPrice().toString());
+    }
+
+    private void calculateTotalCost() {
+        total = BigDecimal.ZERO;
+
+        for (RepairPartsDTO dto : repairDTOS) {
+            total = total.add(dto.getLineTotal());
+        }
+
+        lblTotalCost.setText(total.toString());
+    }
 }

@@ -108,7 +108,7 @@ public class CustomerController {
 
         try {
 
-            if(cutomerId.trim().isEmpty() && fullname.trim().isEmpty() && email.trim().isEmpty() && phonenumber.trim().isEmpty() && address.trim().isEmpty()) {
+            if(cutomerId.trim().isEmpty() || fullname.trim().isEmpty() || email.trim().isEmpty() || phonenumber.trim().isEmpty() || address.trim().isEmpty()) {
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Error");

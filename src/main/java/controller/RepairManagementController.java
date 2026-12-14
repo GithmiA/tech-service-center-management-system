@@ -148,7 +148,7 @@ public class RepairManagementController {
 
 
     private void setUpActionColumn() {
-        colAction.setCellFactory(cilumn ->new TableCell<RepairDTO,Void>(){
+        colAction.setCellFactory(column ->new TableCell<RepairDTO,Void>(){
 
             private final Button viewButton = new Button("View");
             private final HBox button = new HBox(5);

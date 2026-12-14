@@ -6,12 +6,15 @@ public class RepairPartsDTO {
 
     private Integer repairPartsId;
     private String repairId;
+    private String partName;
     private String partId;
     private Integer quantity;
     private BigDecimal unitPrice;
     private BigDecimal lineTotal;
     private BigDecimal totalCost;
     private Integer partsCount;
+    private Integer currentStock;
+
 
     public RepairPartsDTO() {
     }
@@ -78,5 +81,21 @@ public class RepairPartsDTO {
 
     public void setPartsCount(Integer partsCount) {
         this.partsCount = partsCount;
+    }
+
+    public String getPartName() {
+        return partName;
+    }
+
+    public void setPartName(String partName) {
+        this.partName = partName;
+    }
+
+    public Integer getCurrentStock() {
+        return currentStock;
+    }
+
+    public void setCurrentStock(Integer currentStock) {
+        this.currentStock = currentStock;
     }
 }
