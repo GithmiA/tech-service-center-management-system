@@ -147,6 +147,12 @@ public class RepairPartsAllocationController {
                     }
 
                 });
+
+                viewButton.setOnAction(event -> {
+
+                    RepairAllocationDTO repairAllocationDTO = getTableView().getItems().get(getIndex());
+
+                });
             }
             @Override
             protected void updateItem(Void item,boolean empty){

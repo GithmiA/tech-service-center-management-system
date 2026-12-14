@@ -15,9 +15,6 @@ public class AddPartsService {
 
     AddPartsRepository addPartsRepository = new AddPartsRepository();
 
-//    public void addSpareParts(RepairAllocationDTO repairAllocationDTO) {
-//    }
-
     public ObservableList<SparePartsDTO> getAllSpareParts() {
 
         ObservableList<SparePartsDTO> sparePartsDTOS = FXCollections.observableArrayList();
@@ -64,8 +61,14 @@ public class AddPartsService {
 
     }
 
-    public void saveSparePartsDetails(ObservableList<RepairPartsDTO> repairDTOS) {
+    public boolean saveSparePartsDetails(String repairId,ObservableList<RepairPartsDTO> repairDTOS) {
 
-        addPartsRepository.saveSpareParts(repairDTOS);
+        Boolean results = addPartsRepository.saveSpareParts(repairId,repairDTOS);
+        return results;
+    }
+
+    public void updateStock(String repairId, ObservableList<RepairPartsDTO> repairDTOS) {
+        addPartsRepository.updateStock(repairId,repairDTOS);
+
     }
 }

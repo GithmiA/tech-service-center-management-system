@@ -87,7 +87,6 @@ public class AddPartsController {
     AddPartsService addPartsService = new AddPartsService();
 
     ObservableList<RepairPartsDTO> repairDTOS = FXCollections.observableArrayList();
-    Integer currentStock;
     BigDecimal total = BigDecimal.ZERO;
     Integer rowcount;
 
@@ -140,18 +139,13 @@ public class AddPartsController {
 
                 return;
             }
-
                 RepairPartsDTO repairPartsDTO = new RepairPartsDTO();
-
-                currentStock = availableStock - quantity;
 
                 repairPartsDTO.setPartId(partId);
                 repairPartsDTO.setPartName(partName);
                 repairPartsDTO.setQuantity(quantity);
                 repairPartsDTO.setUnitPrice(unitPrice);
                 repairPartsDTO.setLineTotal(lineTotal);
-                repairPartsDTO.setCurrentStock(currentStock);
-            System.out.println(currentStock);
 
                 repairDTOS.add(repairPartsDTO);
 
@@ -203,7 +197,6 @@ public class AddPartsController {
                     calculateTotalCost();
                     rowcount = rowcount - 1;
                     lblTotalParts.setText(rowcount.toString());
-                    currentStock = repairPartsDTO.getCurrentStock() + repairPartsDTO.getQuantity();
                 });
             }
             @Override
@@ -228,7 +221,24 @@ public class AddPartsController {
     @FXML
     void confirmAllocationOnAction(ActionEvent event) {
 
-        addPartsService.saveSparePartsDetails(repairDTOS);
+        if (repairDTOS.isEmpty()) {
+            new Alert(Alert.AlertType.WARNING,
+                    "Please add spare parts first!").showAndWait();
+            return;
+        }
+
+        String repairId = lblRepairId.getText();
+
+        Boolean isSaved = addPartsService.saveSparePartsDetails(repairId,repairDTOS);
+        addPartsService.updateStock(repairId,repairDTOS);
+
+        if (isSaved) {
+            new Alert(Alert.AlertType.INFORMATION,
+                    "Spare parts allocated successfully!").showAndWait();
+        } else {
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to allocate spare parts!").showAndWait();
+        }
 
     }
 
