@@ -152,6 +152,27 @@ public class RepairPartsAllocationController {
 
                     RepairAllocationDTO repairAllocationDTO = getTableView().getItems().get(getIndex());
 
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/view/repairpartsallocationview_page.fxml")
+                        );
+
+                        Parent root = loader.load();
+
+                        RepairPartsAllocationViewController controller = loader.getController();
+
+                        controller.getDetails(repairAllocationDTO);
+
+                        Stage stage = new Stage();
+                        stage.setScene(new Scene(root));
+                        stage.setTitle("Add Spare Parts");
+
+                        stage.initModality(Modality.APPLICATION_MODAL);
+                        stage.showAndWait();
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
                 });
             }
             @Override

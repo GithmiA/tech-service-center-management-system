@@ -1,0 +1,59 @@
+
+.root {
+    -fx-background-color: #edf3fc;
+    -fx-font-family: "Arial";
+}
+
+/* Header */
+.header-section {
+    -fx-padding: 0 0 5 0;
+}
+
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3268;
+}
+
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #718096;
+}
+
+/* Details Cards */
+.details-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 3);
+}
+
+/* Section Titles */
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3268;
+}
+
+.section-icon {
+    -fx-font-size: 20px;
+}
+
+/* Field Labels */
+.field-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #718096;
+}
+
+.field-value {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+}
+
+/* Footer */
+.footer-text {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="550.0" prefWidth="780.0" stylesheets="@../css/repairpartsallocationview.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RepairPartsAllocationViewController">
+
+    <children>
+        <VBox prefHeight="551.0" prefWidth="780.0" spacing="20.0" AnchorPane.bottomAnchor="-1.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+            <padding>
+                <Insets bottom="25" left="30" right="30" top="25" />
+            </padding>
+
+            <!-- Header -->
+            <VBox spacing="5" styleClass="header-section">
+                <Label styleClass="page-title" text="Repair Details" />
+                <Label styleClass="page-subtitle" text="Customer and device information" />
+            </VBox>
+
+            <!-- Customer Details -->
+            <VBox spacing="15" styleClass="details-card">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="section-icon" text="👤" />
+                    <Label styleClass="section-title" text="Customer Details" />
+                </HBox>
+
+                <GridPane hgap="20" vgap="15">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="22" />
+                        <ColumnConstraints percentWidth="28" />
+                        <ColumnConstraints percentWidth="22" />
+                        <ColumnConstraints percentWidth="28" />
+                    </columnConstraints>
+
+                    <Label styleClass="field-name" text="Customer ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label fx:id="lblCustomerId" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label styleClass="field-name" text="Full Name" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label fx:id="lblFullName" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label styleClass="field-name" text="Email" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label fx:id="lblEmail" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label styleClass="field-name" text="Phone Number" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <Label fx:id="lblPhoneNumber" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label styleClass="field-name" text="Address" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label fx:id="lblAddress" styleClass="field-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+            </VBox>
+
+            <!-- Device Details -->
+            <VBox spacing="15" styleClass="details-card">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="section-icon" text="💻" />
+                    <Label styleClass="section-title" text="Device Details" />
+                </HBox>
+
+                <GridPane hgap="20" vgap="15">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="22" />
+                        <ColumnConstraints percentWidth="28" />
+                        <ColumnConstraints percentWidth="22" />
+                        <ColumnConstraints percentWidth="28" />
+                    </columnConstraints>
+
+                    <Label styleClass="field-name" text="Repair ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label fx:id="lblRepairId" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label styleClass="field-name" text="Device Type" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <Label fx:id="lblDeviceType" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label styleClass="field-name" text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label fx:id="lblBrand" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label styleClass="field-name" text="Model" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <Label fx:id="lblModel" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <Label styleClass="field-name" text="Serial Number" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <Label fx:id="lblSerialNumber" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label styleClass="field-name" text="Received Date" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                    <Label fx:id="lblReceivedDate" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+
+                </GridPane>
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Label styleClass="footer-text" text="ReTech Service Center" />
+            </HBox>
+
+        </VBox>
+    </children>
+</AnchorPane>
