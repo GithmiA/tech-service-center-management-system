@@ -34,22 +34,22 @@ public class RepairPartsAllocationController {
     private TableColumn<RepairAllocationDTO, String> colDevice;
 
     @FXML
-    private TableColumn<?, ?> colLineTotal;
+    private TableColumn<RepairPartsDTO, String> colLineTotal;
 
     @FXML
-    private TableColumn<RepairAllocationDTO, String> colPartId;
+    private TableColumn<RepairPartsDTO, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<RepairPartsDTO, String> colPartName;
 
     @FXML
     private TableColumn<RepairAllocationDTO, String> colPartsCount;
 
     @FXML
-    private TableColumn<?, ?> colQuantity;
+    private TableColumn<RepairPartsDTO, String> colQuantity;
 
     @FXML
-    private TableColumn<?, ?> colRemoveAction;
+    private TableColumn<RepairPartsDTO, Void> colRemoveAction;
 
     @FXML
     private TableColumn<RepairAllocationDTO, String> colRepairId;
@@ -58,7 +58,7 @@ public class RepairPartsAllocationController {
     private TableColumn<RepairAllocationDTO, String> colTotalCost;
 
     @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<RepairPartsDTO, String> colUnitPrice;
 
     @FXML
     private TableColumn<RepairAllocationDTO,Void> colViewAction;
@@ -70,7 +70,7 @@ public class RepairPartsAllocationController {
     private Label lblTotalParts;
 
     @FXML
-    private TableView<?> tblAllocatedParts;
+    private TableView<RepairPartsDTO> tblAllocatedParts;
 
     @FXML
     private TableView<RepairAllocationDTO> tblRepairAllocations;
@@ -87,11 +87,28 @@ public class RepairPartsAllocationController {
         colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("fullName"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
-        //colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
-        //colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
+        colPartsCount.setCellValueFactory(new PropertyValueFactory<>("partsCount"));
+        colTotalCost.setCellValueFactory(new PropertyValueFactory<>("totalCost"));
+
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colLineTotal.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
 
         setupActionColumn();
         tblRepairAllocations.setItems(service.loadTable());
+
+        tblRepairAllocations.getSelectionModel().selectedItemProperty()
+                .addListener((obs,oldvalue,newvalue) -> {
+
+                    if (newvalue != null) {
+                        RepairAllocationDTO repairAllocationDTO = newvalue;
+                        lblTotalCost.setText(repairAllocationDTO.getTotalCost().toString());
+                        lblTotalParts.setText(repairAllocationDTO.getPartsCount().toString());
+                        tblAllocatedParts.setItems(service.getAllRepairParts(repairAllocationDTO.getRepairId()));
+                    }
+                });
 
     }
 
