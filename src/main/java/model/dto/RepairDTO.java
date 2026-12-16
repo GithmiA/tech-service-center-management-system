@@ -7,11 +7,11 @@ public class RepairDTO {
 
     private String repairId;
     private String customerId;
+    private String reportedFault;
     private String deviceType;
     private String brand;
     private String model;
     private String serialNumber;
-    private String reportedFault;
     private LocalDate receivedDate;
     private LocalDate estimatedCompletionDate;
     private String technician;

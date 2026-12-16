@@ -148,7 +148,7 @@ public class RepairManagementController {
 
 
     private void setUpActionColumn() {
-        colAction.setCellFactory(cilumn ->new TableCell<RepairDTO,Void>(){
+        colAction.setCellFactory(column ->new TableCell<RepairDTO,Void>(){
 
             private final Button viewButton = new Button("View");
             private final HBox button = new HBox(5);
@@ -253,11 +253,26 @@ public class RepairManagementController {
 
     @FXML
     void partsAllocationOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairpartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
     @FXML
     void paymentOnAction(ActionEvent event) {
+
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/invoiceandpayment_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 

@@ -1,7 +1,5 @@
 package service;
 
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import model.dto.CustomerDTO;
 import model.dto.RepairDTO;
 import model.entity.CustomerEntity;

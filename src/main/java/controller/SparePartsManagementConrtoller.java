@@ -42,6 +42,9 @@ public class SparePartsManagementConrtoller {
     private TableColumn<SparePartsDTO, String> colPartName;
 
     @FXML
+    private Button generateButton;
+
+    @FXML
     private TableColumn<SparePartsDTO, String> colReorderLevel;
 
     @FXML
@@ -81,6 +84,32 @@ public class SparePartsManagementConrtoller {
     SparePartsDTO sparePartsDTO =new SparePartsDTO();
 
     @FXML
+    void restockPartOnAction(ActionEvent event) {
+        sparePartsDTO.setPartId(txtPartId.getText());
+        sparePartsDTO.setStockQuantity(Integer.valueOf (txtStockQuantity.getText()));
+
+        if (service.restockPart(sparePartsDTO)) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Success");
+            alert.setHeaderText(null);
+            alert.setContentText("Restock Successfully!");
+            alert.showAndWait();
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Error");
+        alert.setHeaderText(null);
+        alert.setContentText("Restock Failed!");
+        alert.showAndWait();
+
+    }
+
+
+    @FXML
+    void searchOnAction(KeyEvent event) {
+
+    }
+
+    @FXML
     void savePartOnAction(ActionEvent event) {
 
         try {
@@ -89,13 +118,13 @@ public class SparePartsManagementConrtoller {
             String partName = txtPartName.getText();
             String compatibleDevice = cmbCompatibleDevice.getValue().toString();
             BigDecimal unitprice = new BigDecimal(txtUnitPrice.getText());
-            String stockquantity = txtStockQuantity.getText();
-            String reorderlevel = txtReorderLevel.getText();
+            Integer stockquantity = Integer.valueOf(txtStockQuantity.getText());
+            Integer reorderlevel = Integer.valueOf(txtReorderLevel.getText());
             String category = cmbCategory.getValue().toString();
 
             if (partId.trim().isEmpty() || partName.trim().isEmpty() ||
                     compatibleDevice.trim().isEmpty() ||
-                    stockquantity.trim().isEmpty() || reorderlevel.trim().isEmpty() ||category.trim().isEmpty()) {
+                    stockquantity.equals(0) || reorderlevel.equals(0) ||category.trim().isEmpty()) {
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Error");
@@ -148,6 +177,20 @@ public class SparePartsManagementConrtoller {
             alert.showAndWait();
         }
 
+    }
+
+    @FXML
+    void updatePartOnAction(ActionEvent event) {
+
+        sparePartsDTO.setPartId(txtPartId.getText());
+        sparePartsDTO.setPartName(txtPartName.getText());
+        sparePartsDTO.setCompatibleDevice(cmbCompatibleDevice.getValue());
+        sparePartsDTO.setCategory(cmbCategory.getValue());
+        sparePartsDTO.setUnitPrice(new BigDecimal(txtUnitPrice.getText()));
+        sparePartsDTO.setStockQuantity(Integer.valueOf(txtStockQuantity.getText()));
+        sparePartsDTO.setReorderLevel(Integer.valueOf(txtReorderLevel.getText()));
+
+        service.updatePartsDetails(sparePartsDTO);
     }
 
     @FXML
@@ -229,13 +272,52 @@ public class SparePartsManagementConrtoller {
                 updateButton.setOnAction(event -> {
                     SparePartsDTO sparePartsDTO1 = getTableView().getItems().get(getIndex());
 
+                    generateButton.setDisable(true);
+
                     txtPartId.setText(sparePartsDTO1.getPartId());
                     txtPartName.setText(sparePartsDTO1.getPartName());
-                    colCategory.setText(sparePartsDTO1.getCategory());
-                    colDevice.setText(sparePartsDTO1.getCompatibleDevice());
-                    txtUnitPrice.setText(sparePartsDTO1.getUnitPrice());
+                    cmbCategory.setValue(sparePartsDTO1.getCategory());
+                    cmbCompatibleDevice.setValue(sparePartsDTO1.getCompatibleDevice());
+                    txtUnitPrice.setText(sparePartsDTO1.getUnitPrice().toString());
+                    txtStockQuantity.setText(sparePartsDTO1.getStockQuantity().toString());
+                    txtReorderLevel.setText(sparePartsDTO1.getReorderLevel().toString());
 
                 });
+
+                deleteButton.setOnAction(event -> {
+                    SparePartsDTO sparePartsDTO1 = getTableView().getItems().get(getIndex());
+
+                    generateButton.setDisable(true);
+                    txtPartId.setText(sparePartsDTO1.getPartId());
+                    txtPartName.setText(sparePartsDTO1.getPartName());
+                    cmbCategory.setValue(sparePartsDTO1.getCategory());
+                    cmbCompatibleDevice.setValue(sparePartsDTO1.getCompatibleDevice());
+                    txtUnitPrice.setText(sparePartsDTO1.getUnitPrice().toString());
+                    txtStockQuantity.setText(sparePartsDTO1.getStockQuantity().toString());
+                    txtReorderLevel.setText(sparePartsDTO1.getReorderLevel().toString());
+
+                });
+                viewButton.setOnAction(event -> {
+                    SparePartsDTO sparePartsDTO1 = getTableView().getItems().get(getIndex());
+
+                    generateButton.setDisable(true);
+                    txtPartId.setText(sparePartsDTO1.getPartId());
+                    txtPartName.setText(sparePartsDTO1.getPartName());
+                    cmbCategory.setValue(sparePartsDTO1.getCategory());
+                    cmbCompatibleDevice.setValue(sparePartsDTO1.getCompatibleDevice());
+                    txtUnitPrice.setText(sparePartsDTO1.getUnitPrice().toString());
+                    txtStockQuantity.setText(sparePartsDTO1.getStockQuantity().toString());
+                    txtReorderLevel.setText(sparePartsDTO1.getReorderLevel().toString());
+                });
+            }
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+                if(empty){
+                    setGraphic(null);
+                }else {
+                    setGraphic(buttons);
+                }
             }
         });
 
@@ -319,6 +401,13 @@ public class SparePartsManagementConrtoller {
 
     @FXML
     void invoiceOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/invoiceandpayment_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 
@@ -366,27 +455,17 @@ public class SparePartsManagementConrtoller {
 
     @FXML
     void repairPartsAllocationOnAction(ActionEvent event) {
-
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairpartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML
     void reportsOnAction(ActionEvent event) {
 
     }
-
-    @FXML
-    void restockPartOnAction(ActionEvent event) {
-
-    }
-
-    @FXML
-    void searchOnAction(KeyEvent event) {
-
-    }
-
-    @FXML
-    void updatePartOnAction(ActionEvent event) {
-
-    }
-
 }

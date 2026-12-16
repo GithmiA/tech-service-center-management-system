@@ -1,9 +1,6 @@
 package ropository.db;
 
-import model.entity.CustomerEntity;
-import model.entity.RepairsEntity;
-import model.entity.SparePartsEntity;
-import model.entity.UsersEntity;
+import model.entity.*;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
@@ -15,8 +12,9 @@ public class HibernateUtil {
         Configuration configuration = new Configuration().configure()
                 .addAnnotatedClass(UsersEntity.class)
                 .addAnnotatedClass(CustomerEntity.class)
-                .addAnnotatedClass(RepairsEntity.class)
-                .addAnnotatedClass(SparePartsEntity.class);
+                .addAnnotatedClass(RepairEntity.class)
+                .addAnnotatedClass(SparePartsEntity.class)
+                .addAnnotatedClass(RepairPartsEntity.class);
 
         SessionFactory sessionFactory = configuration.buildSessionFactory();
 

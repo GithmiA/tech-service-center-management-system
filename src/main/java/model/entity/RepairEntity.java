@@ -10,7 +10,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "repairs")
-public class RepairsEntity {
+public class RepairEntity {
 
     @Id
     @Column(name = "repair_id")
@@ -43,10 +43,10 @@ public class RepairsEntity {
     private String technicianNotes;
 
 
-    public RepairsEntity() {
+    public RepairEntity() {
     }
 
-    public RepairsEntity(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, String reportedFault, LocalDate receivedDate, LocalDate estimatedCompletionDate, String technician, BigDecimal estimatedServiceCharge, String status) {
+    public RepairEntity(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, String reportedFault, LocalDate receivedDate, LocalDate estimatedCompletionDate, String technician, BigDecimal estimatedServiceCharge, String status) {
         this.repairId = repairId;
         this.customerId = customerId;
         this.deviceType = deviceType;

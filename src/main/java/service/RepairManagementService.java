@@ -2,14 +2,11 @@ package service;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import model.dto.CustomerDTO;
 import model.dto.RepairDTO;
-import model.entity.RepairsEntity;
+import model.entity.RepairEntity;
 import ropository.RepairManagementRepository;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class RepairManagementService {
 
@@ -23,7 +20,7 @@ public class RepairManagementService {
 
         for (Object[] row : results) {
 
-            RepairsEntity repairsEntity = (RepairsEntity) row[0];
+            RepairEntity repairsEntity = (RepairEntity) row[0];
 
             String customerName = (String) row[1];
 

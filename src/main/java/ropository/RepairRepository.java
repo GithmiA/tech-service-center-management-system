@@ -2,7 +2,7 @@ package ropository;
 
 import model.dto.RepairDTO;
 import model.entity.CustomerEntity;
-import model.entity.RepairsEntity;
+import model.entity.RepairEntity;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import ropository.db.HibernateUtil;
@@ -43,7 +43,7 @@ public class RepairRepository {
         try {
             transaction = session.beginTransaction();
 
-            RepairsEntity repairsEntity = new RepairsEntity(
+            RepairEntity repairsEntity = new RepairEntity(
                     repairDTO.getRepairId(),
                     repairDTO.getCustomerId(),
                     repairDTO.getDeviceType(),

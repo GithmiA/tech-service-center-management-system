@@ -108,7 +108,7 @@ public class CustomerController {
 
         try {
 
-            if(cutomerId.trim().isEmpty() && fullname.trim().isEmpty() && email.trim().isEmpty() && phonenumber.trim().isEmpty() && address.trim().isEmpty()) {
+            if(cutomerId.trim().isEmpty() || fullname.trim().isEmpty() || email.trim().isEmpty() || phonenumber.trim().isEmpty() || address.trim().isEmpty()) {
 
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Error");
@@ -356,10 +356,24 @@ public class CustomerController {
 
     @FXML
     public void partsAllocationOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairpartsallocation.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML
     public void paymentOnAction(ActionEvent event) {
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/invoiceandpayment_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
     }
 
     @FXML
