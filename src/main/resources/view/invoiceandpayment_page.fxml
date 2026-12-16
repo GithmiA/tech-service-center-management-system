@@ -20,11 +20,6 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane prefHeight="850.0" prefWidth="1500.0" styleClass="root-pane" stylesheets="@../css/invoiceandpayment.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.InvoiceAndPaymentController">
-
-    <fx:define>
-        <ToggleGroup fx:id="paymentMethodGroup" />
-    </fx:define>
-
     <!-- LEFT SIDEBAR -->
     <left>
         <VBox maxWidth="285.0" minWidth="285.0" prefWidth="285.0" styleClass="sidebar">
@@ -38,23 +33,23 @@
 
             <VBox spacing="9" styleClass="navigation">
 
-                <Button styleClass="nav-button" text="⌂   Dashboard" />
+                <Button styleClass="nav-button" text="⌂   Dashboard" onAction="#dashboardOnAction" />
 
-                <Button styleClass="nav-button" text="♙   Customers" />
+                <Button styleClass="nav-button" text="♙   Customers"  onAction="#customerPageOnAction"/>
 
-                <Button styleClass="nav-button" text="⚒   Device Intake / Repair" />
+                <Button styleClass="nav-button" text="⚒   Device Intake / Repair" onAction="#deviceIntakePageOnAction" />
 
-                <Button styleClass="nav-button" text="⚒   Repair Management" />
+                <Button styleClass="nav-button" text="⚒   Repair Management" onAction="#repairManagementOnAction"/>
 
-                <Button styleClass="nav-button" text="▣   Spare Parts Management" />
+                <Button styleClass="nav-button" text="▣   Spare Parts Management" onAction="#sparePartsManagementOnAction"/>
 
-                <Button styleClass="nav-button" text="✚   Repair Parts Allocation" />
+                <Button styleClass="nav-button" text="✚   Repair Parts Allocation" onAction="#repairPartsAllocationOnAction"/>
 
                 <Button styleClass="nav-button" text="▤   Invoice &amp; Payment" />
 
-                <Button styleClass="nav-button" text="◷   Repair History" />
+                <Button styleClass="nav-button" text="◷   Repair History" onAction="#repairHistoryOnAction"/>
 
-                <Button styleClass="nav-button" text="▤   Reports" />
+                <Button styleClass="nav-button" text="▤   Reports" onAction="#reportsOnAction"/>
 
                 <Separator styleClass="nav-separator" />
 
