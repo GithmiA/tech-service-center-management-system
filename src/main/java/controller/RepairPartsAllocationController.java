@@ -49,9 +49,6 @@ public class RepairPartsAllocationController {
     private TableColumn<RepairPartsDTO, String> colQuantity;
 
     @FXML
-    private TableColumn<RepairPartsDTO, Void> colRemoveAction;
-
-    @FXML
     private TableColumn<RepairAllocationDTO, String> colRepairId;
 
     @FXML
@@ -104,6 +101,7 @@ public class RepairPartsAllocationController {
 
                     if (newvalue != null) {
                         RepairAllocationDTO repairAllocationDTO = newvalue;
+
                         lblTotalCost.setText(repairAllocationDTO.getTotalCost().toString());
                         lblTotalParts.setText(repairAllocationDTO.getPartsCount().toString());
                         tblAllocatedParts.setItems(service.getAllRepairParts(repairAllocationDTO.getRepairId()));
@@ -205,10 +203,6 @@ public class RepairPartsAllocationController {
 
     }
 
-    @FXML
-    void confirmAllocationOnAction(ActionEvent event) {
-
-    }
 
     @FXML
     void customerOnAction(ActionEvent event) {
@@ -261,6 +255,14 @@ public class RepairPartsAllocationController {
 
     @FXML
     void paymentOnAction(ActionEvent event) {
+
+        Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/invoiceandpayment_page.fxml"))));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        stage.show();
 
     }
 

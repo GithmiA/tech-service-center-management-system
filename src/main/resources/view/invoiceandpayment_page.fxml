@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="850.0" prefWidth="1500.0" styleClass="root-pane" stylesheets="@../css/invoiceandpayment.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.InvoiceAndPaymentController">
+
+    <fx:define>
+        <ToggleGroup fx:id="paymentMethodGroup" />
+    </fx:define>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox maxWidth="285.0" minWidth="285.0" prefWidth="285.0" styleClass="sidebar">
+
+            <VBox alignment="CENTER" spacing="8" styleClass="brand-section">
+
+                <Label styleClass="brand-icon" text="⚙" />
+                <Label styleClass="brand-title" text="ReTech" />
+                <Label styleClass="brand-subtitle" text="Repair • Service • Care" />
+            </VBox>
+
+            <VBox spacing="9" styleClass="navigation">
+
+                <Button styleClass="nav-button" text="⌂   Dashboard" />
+
+                <Button styleClass="nav-button" text="♙   Customers" />
+
+                <Button styleClass="nav-button" text="⚒   Device Intake / Repair" />
+
+                <Button styleClass="nav-button" text="⚒   Repair Management" />
+
+                <Button styleClass="nav-button" text="▣   Spare Parts Management" />
+
+                <Button styleClass="nav-button" text="✚   Repair Parts Allocation" />
+
+                <Button styleClass="nav-button" text="▤   Invoice &amp; Payment" />
+
+                <Button styleClass="nav-button" text="◷   Repair History" />
+
+                <Button styleClass="nav-button" text="▤   Reports" />
+
+                <Separator styleClass="nav-separator" />
+
+                <Button styleClass="nav-button" text="➜   Logout" />
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Label styleClass="sidebar-footer" text="Secure &amp; Reliable System" />
+        </VBox>
+    </left>
+
+    <!-- RIGHT CONTENT -->
+    <center>
+        <BorderPane styleClass="right-content">
+
+            <!-- TOP HEADER -->
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="20" styleClass="top-header">
+
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label styleClass="page-title" text="▤   Invoice &amp; Payment Management" />
+
+                        <Label styleClass="page-subtitle" text="View customer details and process payments" />
+                    </VBox>
+
+                    <VBox alignment="CENTER" spacing="3">
+                        <Label styleClass="admin-label" text="●" />
+
+                        <Label styleClass="small-muted" text="Admin" />
+                    </VBox>
+
+                    <Separator orientation="VERTICAL" />
+
+                    <VBox alignment="CENTER" spacing="3">
+                        <Label styleClass="date-title" text="▣   Date" />
+
+                        <Label styleClass="date-value" text="December 15, 2026" />
+                    </VBox>
+
+                    <BorderPane.margin>
+                        <Insets bottom="5" left="16" right="16" top="12" />
+                    </BorderPane.margin>
+                </HBox>
+            </top>
+
+            <!-- MAIN CONTENT -->
+            <center>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="main-scroll" vbarPolicy="AS_NEEDED">
+
+                    <VBox spacing="15" styleClass="main-content">
+
+                        <!-- READY FOR COLLECTION -->
+                        <VBox spacing="12" styleClass="content-card">
+
+                            <HBox alignment="CENTER_LEFT" styleClass="section-header">
+
+                                <VBox spacing="3" HBox.hgrow="ALWAYS">
+
+                                    <Label styleClass="section-title" text="▣   Ready for Collection Devices" />
+
+                                    <Label styleClass="section-subtitle" text="Select a repair to process payment and collection" />
+                                </VBox>
+
+                                <Label fx:id="lblRepairCount" styleClass="count-badge" text="0 Repairs" />
+
+                                <Button fx:id="btnRefresh" onAction="#handleRefresh" styleClass="secondary-button" text="⟳  Refresh" />
+                            </HBox>
+
+                            <!-- SEARCH -->
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                                <TextField fx:id="txtSearchRepair" promptText="Search by Repair ID / Customer Name..." styleClass="search-field" HBox.hgrow="ALWAYS" />
+
+                                <Button fx:id="btnSearch" onAction="#handleSearch" styleClass="primary-button" text="⌕  Search" />
+                            </HBox>
+
+                            <!-- REPAIR TABLE -->
+                            <TableView fx:id="tblReadyRepairs" minHeight="150.0" prefHeight="190.0" styleClass="data-table">
+
+                                <placeholder>
+                                    <Label styleClass="helper-text" text="No repairs ready for collection" />
+                                </placeholder>
+
+                                <columns>
+
+                                    <TableColumn fx:id="colRepairId" prefWidth="105" text="Repair ID" />
+
+                                    <TableColumn fx:id="colCustomerName" prefWidth="180" text="Customer Name" />
+
+                                    <TableColumn fx:id="colDeviceType" prefWidth="140" text="Device Type" />
+
+                                    <TableColumn fx:id="colBrand" prefWidth="110" text="Brand" />
+
+                                    <TableColumn fx:id="colTechnician" prefWidth="135" text="Technician" />
+
+                                    <TableColumn fx:id="colReceivedDate" prefWidth="125" text="Received Date" />
+
+                                    <TableColumn fx:id="colStatus" prefWidth="150" text="Status" />
+                                </columns>
+                            </TableView>
+
+                            <HBox alignment="CENTER_RIGHT">
+                                <Label styleClass="helper-text" text="Select a repair row to view details" />
+                            </HBox>
+                        </VBox>
+
+                        <!-- LOWER SECTION -->
+                        <HBox alignment="TOP_CENTER" spacing="15">
+
+                            <!-- REPAIR INFORMATION -->
+                            <VBox spacing="10" styleClass="content-card" HBox.hgrow="ALWAYS">
+
+                                <Label styleClass="section-title" text="Repair Information" />
+
+                                <TabPane fx:id="tabPaneDetails" prefHeight="430.0" styleClass="details-tab-pane" tabClosingPolicy="UNAVAILABLE">
+
+                                    <tabs>
+
+                                        <!-- TAB 1: CUSTOMER & DEVICE -->
+                                        <Tab fx:id="tabCustomerDevice" closable="false" disable="true" text="Customer &amp; Device Details">
+
+                                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
+
+                                                <VBox spacing="15" styleClass="tab-content">
+
+                                                    <HBox spacing="15">
+
+                                                        <!-- CUSTOMER DETAILS -->
+                                                        <VBox spacing="12" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                                            <Label styleClass="card-title" text="♙ Customer Details" />
+
+                                                            <GridPane hgap="12" vgap="15">
+
+                                                                <columnConstraints>
+                                                                    <ColumnConstraints minWidth="105" />
+                                                                    <ColumnConstraints hgrow="ALWAYS" />
+                                                                </columnConstraints>
+
+                                                                <Label styleClass="field-label" text="Customer ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                                                <Label fx:id="lblCustomerId" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                                <Label styleClass="field-label" text="Full Name" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                                                <Label fx:id="lblCustomerName" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                                <Label styleClass="field-label" text="Phone Number" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                                                                <Label fx:id="lblPhone" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                                                <Label styleClass="field-label" text="Email" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                                                                <Label fx:id="lblEmail" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                                                <Label styleClass="field-label" text="Address" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+
+                                                                <Label fx:id="lblAddress" styleClass="field-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                <rowConstraints>
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                </rowConstraints>
+                                                            </GridPane>
+                                                        </VBox>
+
+                                                        <!-- DEVICE DETAILS -->
+                                                        <VBox spacing="12" styleClass="detail-card" HBox.hgrow="ALWAYS">
+
+                                                            <Label styleClass="card-title" text="▣ Device Details" />
+
+                                                            <GridPane hgap="12" vgap="15">
+
+                                                                <columnConstraints>
+                                                                    <ColumnConstraints minWidth="105" />
+                                                                    <ColumnConstraints hgrow="ALWAYS" />
+                                                                </columnConstraints>
+
+                                                                <Label styleClass="field-label" text="Device Type" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                                                <Label fx:id="lblDeviceType" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                                <Label styleClass="field-label" text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                                                <Label fx:id="lblBrand" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                                <Label styleClass="field-label" text="Model" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+
+                                                                <Label fx:id="lblModel" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                                                <Label styleClass="field-label" text="Serial Number" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+
+                                                                <Label fx:id="lblSerialNumber" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                <rowConstraints>
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                   <RowConstraints />
+                                                </rowConstraints>
+                                                            </GridPane>
+                                                        </VBox>
+                                                    </HBox>
+                                                </VBox>
+                                            </ScrollPane>
+                                        </Tab>
+
+                                        <!-- TAB 2: REPAIR & SPARE PARTS -->
+                                        <Tab fx:id="tabRepairParts" closable="false" disable="true" text="Repair &amp; Spare Parts">
+
+                                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
+
+                                                <VBox spacing="15" styleClass="tab-content">
+
+                                                    <!-- REPAIR DETAILS -->
+                                                    <VBox spacing="12" styleClass="detail-card">
+
+                                                        <Label styleClass="card-title" text="⚒ Repair Details" />
+
+                                                        <GridPane hgap="20" vgap="12">
+
+                                                            <columnConstraints>
+                                                                <ColumnConstraints minWidth="120" />
+                                                                <ColumnConstraints hgrow="ALWAYS" />
+                                                                <ColumnConstraints minWidth="130" />
+                                                                <ColumnConstraints hgrow="ALWAYS" />
+                                                            </columnConstraints>
+
+                                                            <Label styleClass="field-label" text="Repair ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                                            <Label fx:id="lblRepairId" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                            <Label styleClass="field-label" text="Technician" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                                                            <Label fx:id="lblRepairTechnician" styleClass="field-value" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                                            <Label styleClass="field-label" text="Received Date" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                                            <Label fx:id="lblRepairReceivedDate" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                                            <Label styleClass="field-label" text="Service Charge (Rs.)" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+                                                            <TextField fx:id="txtServiceCharge" promptText="Enter service charge" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                                             <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                             </rowConstraints>
+                                                        </GridPane>
+                                                    </VBox>
+
+                                                    <!-- SPARE PARTS TABLE -->
+                                                    <VBox spacing="10" styleClass="detail-card">
+
+                                                        <Label styleClass="card-title" text="▣ Spare Parts Used" />
+
+                                                        <TableView fx:id="tblRepairParts" prefHeight="200.0" styleClass="data-table">
+
+                                                            <placeholder>
+                                                                <Label styleClass="helper-text" text="No spare parts allocated" />
+                                                            </placeholder>
+
+                                                            <columns>
+
+                                                                <TableColumn fx:id="colPartId" prefWidth="90" text="Part ID" />
+
+                                                                <TableColumn fx:id="colPartName" prefWidth="170" text="Part Name" />
+
+                                                                <TableColumn fx:id="colQuantity" prefWidth="90" text="Quantity" />
+
+                                                                <TableColumn fx:id="colUnitPrice" prefWidth="140" text="Unit Price (Rs.)" />
+
+                                                                <TableColumn fx:id="colLineTotal" prefWidth="150" text="Line Total (Rs.)" />
+                                                            </columns>
+                                                        </TableView>
+
+                                                        <HBox alignment="CENTER_RIGHT" spacing="8">
+
+                                                            <Label styleClass="field-label" text="Parts Total:" />
+
+                                                            <Label fx:id="lblPartsTotal" styleClass="total-value" text="Rs. 0.00" />
+                                                        </HBox>
+                                                    </VBox>
+                                                </VBox>
+                                            </ScrollPane>
+                                        </Tab>
+
+                                        <!-- TAB 3: INVOICE & PAYMENT -->
+                                        <Tab fx:id="tabInvoicePayment" closable="false" disable="true" text="Invoice &amp; Payment">
+
+                                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
+
+                                                <VBox spacing="15" styleClass="tab-content">
+
+                                                    <!-- INVOICE DETAILS -->
+                                                    <VBox spacing="12" styleClass="detail-card">
+
+                                                        <Label styleClass="card-title" text="▤ Invoice Details" />
+
+                                                        <GridPane hgap="15" vgap="12">
+
+                                                            <columnConstraints>
+                                                                <ColumnConstraints minWidth="130" />
+                                                                <ColumnConstraints hgrow="ALWAYS" />
+                                                            </columnConstraints>
+
+                                                            <Label styleClass="field-label" text="Invoice ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                                            <Label fx:id="lblInvoiceId" styleClass="field-value" text="Not Generated" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                            <Label styleClass="field-label" text="Invoice Date" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                                            <Label fx:id="lblInvoiceDate" styleClass="field-value" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                             <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                             </rowConstraints>
+                                                        </GridPane>
+
+                                                        <Button fx:id="btnGenerateInvoice" onAction="#handleGenerateInvoice" styleClass="secondary-button" text="Generate Invoice" />
+                                                    </VBox>
+
+                                                    <!-- PAYMENT DETAILS -->
+                                                    <VBox spacing="12" styleClass="detail-card">
+
+                                                        <Label styleClass="card-title" text="▣ Payment Details" />
+
+                                                        <Label styleClass="field-label" text="Select Payment Method" />
+
+                                                        <HBox spacing="25">
+
+                                                            <RadioButton fx:id="rbtnCash" selected="true" styleClass="payment-radio" text="Cash" />
+
+                                                            <RadioButton fx:id="rbtnCard" styleClass="payment-radio" text="Card" />
+
+                                                        </HBox>
+
+                                                        <GridPane hgap="15" vgap="12">
+
+                                                            <columnConstraints>
+                                                                <ColumnConstraints minWidth="130" />
+                                                                <ColumnConstraints hgrow="ALWAYS" />
+                                                            </columnConstraints>
+
+                                                            <Label styleClass="field-label" text="Amount Paid (Rs.)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+                                                            <TextField fx:id="txtAmountPaid" promptText="Enter amount paid" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                                            <Label styleClass="field-label" text="Change (Rs.)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                                            <Label fx:id="lblChange" styleClass="total-value" text="Rs. 0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                             <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                             </rowConstraints>
+                                                        </GridPane>
+
+                                                        <Label fx:id="lblPaymentMessage" styleClass="helper-text" text="Select payment method and enter amount" wrapText="true" />
+                                                    </VBox>
+                                                </VBox>
+                                            </ScrollPane>
+                                        </Tab>
+                                    </tabs>
+                                </TabPane>
+                            </VBox>
+
+                            <!-- RIGHT PAYMENT SUMMARY -->
+                            <VBox maxWidth="350.0" minWidth="290.0" prefWidth="320.0" spacing="12">
+
+                                <!-- SUMMARY CARD -->
+                                <VBox spacing="15" styleClass="content-card">
+
+                                    <Label styleClass="section-title" text="▤ Payment Summary" />
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="summary-label" text="Parts Total" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblSummaryPartsTotal" styleClass="summary-value" text="Rs. 0.00" />
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="summary-label" text="Service Charge" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblSummaryServiceCharge" styleClass="summary-value" text="Rs. 0.00" />
+                                    </HBox>
+
+                                    <Separator />
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="grand-total-label" text="Grand Total" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblGrandTotal" styleClass="grand-total-value" text="Rs. 0.00" />
+                                    </HBox>
+
+                                    <Separator />
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="summary-label" text="Amount Paid" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblSummaryPaid" styleClass="summary-value" text="Rs. 0.00" />
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="summary-label" text="Balance" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblBalance" styleClass="balance-value" text="Rs. 0.00" />
+                                    </HBox>
+
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label styleClass="summary-label" text="Payment Status" />
+
+                                        <Region HBox.hgrow="ALWAYS" />
+
+                                        <Label fx:id="lblPaymentStatus" styleClass="status-pending" text="Pending" />
+                                    </HBox>
+                                </VBox>
+
+                                <!-- COLLECTION WARNING -->
+                                <VBox spacing="8" styleClass="warning-card">
+
+                                    <Label fx:id="lblCollectionMessage" styleClass="warning-title" text="⚠ Payment Pending" />
+
+                                    <Label styleClass="warning-description" text="Full payment is required before confirming collection." wrapText="true" />
+                                </VBox>
+
+                                <!-- CONFIRM PAYMENT -->
+                                <Button fx:id="btnConfirmPayment" disable="true" maxWidth="Infinity" onAction="#handleConfirmPayment" prefHeight="52.0" styleClass="confirm-payment-button" text="✓   Confirm Payment   ➜" />
+
+                                <Label styleClass="helper-text" text="After confirming payment, you can proceed with collection." wrapText="true" />
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </center>
+
+            <!-- FOOTER -->
+            <bottom>
+                <HBox alignment="CENTER_LEFT" styleClass="page-footer">
+
+                    <Label styleClass="footer-text" text="♙  Secure &amp; Reliable System" />
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Label styleClass="footer-text" text="ReTech Service Center © 2026 | v1.0.0" />
+
+                    <BorderPane.margin>
+                        <Insets bottom="10" left="16" right="16" top="5" />
+                    </BorderPane.margin>
+                </HBox>
+            </bottom>
+
+        </BorderPane>
+    </center>
+</BorderPane>

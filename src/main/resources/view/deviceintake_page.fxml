@@ -49,6 +49,7 @@
                         styleClass="menu-button"/>
 
                 <Button text="▣   Invoice &amp; Payment"
+                        onAction="#invoiceandpaymentOnAction"
                         styleClass="menu-button"/>
 
                 <Button text="◷   Repair History"
