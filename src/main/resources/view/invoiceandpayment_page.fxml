@@ -33,23 +33,23 @@
 
             <VBox spacing="9" styleClass="navigation">
 
-                <Button styleClass="nav-button" text="⌂   Dashboard" onAction="#dashboardOnAction" />
+                <Button onAction="#dashboardOnAction" styleClass="nav-button" text="⌂   Dashboard" />
 
-                <Button styleClass="nav-button" text="♙   Customers"  onAction="#customerPageOnAction"/>
+                <Button onAction="#customerPageOnAction" styleClass="nav-button" text="♙   Customers" />
 
-                <Button styleClass="nav-button" text="⚒   Device Intake / Repair" onAction="#deviceIntakePageOnAction" />
+                <Button onAction="#deviceIntakePageOnAction" styleClass="nav-button" text="⚒   Device Intake / Repair" />
 
-                <Button styleClass="nav-button" text="⚒   Repair Management" onAction="#repairManagementOnAction"/>
+                <Button onAction="#repairManagementOnAction" styleClass="nav-button" text="⚒   Repair Management" />
 
-                <Button styleClass="nav-button" text="▣   Spare Parts Management" onAction="#sparePartsManagementOnAction"/>
+                <Button onAction="#sparePartsManagementOnAction" styleClass="nav-button" text="▣   Spare Parts Management" />
 
-                <Button styleClass="nav-button" text="✚   Repair Parts Allocation" onAction="#repairPartsAllocationOnAction"/>
+                <Button onAction="#repairPartsAllocationOnAction" styleClass="nav-button" text="✚   Repair Parts Allocation" />
 
                 <Button styleClass="nav-button" text="▤   Invoice &amp; Payment" />
 
-                <Button styleClass="nav-button" text="◷   Repair History" onAction="#repairHistoryOnAction"/>
+                <Button onAction="#repairHistoryOnAction" styleClass="nav-button" text="◷   Repair History" />
 
-                <Button styleClass="nav-button" text="▤   Reports" onAction="#reportsOnAction"/>
+                <Button onAction="#reportsOnAction" styleClass="nav-button" text="▤   Reports" />
 
                 <Separator styleClass="nav-separator" />
 
@@ -128,7 +128,7 @@
                             </HBox>
 
                             <!-- REPAIR TABLE -->
-                            <TableView fx:id="tblReadyRepairs" minHeight="150.0" prefHeight="190.0" styleClass="data-table">
+                            <TableView fx:id="tblReadyRepairs" minHeight="150.0" prefHeight="190.0" prefWidth="1144.0" styleClass="data-table">
 
                                 <placeholder>
                                     <Label styleClass="helper-text" text="No repairs ready for collection" />
@@ -136,19 +136,22 @@
 
                                 <columns>
 
-                                    <TableColumn fx:id="colRepairId" prefWidth="105" text="Repair ID" />
+                                    <TableColumn fx:id="colRepairId" prefWidth="132.0000022649765" text="Repair ID" />
 
-                                    <TableColumn fx:id="colCustomerName" prefWidth="180" text="Customer Name" />
+                                    <TableColumn fx:id="colCustomerName" prefWidth="171.2000274658203" text="Customer Name" />
 
-                                    <TableColumn fx:id="colDeviceType" prefWidth="140" text="Device Type" />
+                                    <TableColumn fx:id="colDeviceType" prefWidth="132.800048828125" text="Device Type" />
 
-                                    <TableColumn fx:id="colBrand" prefWidth="110" text="Brand" />
+                                    <TableColumn fx:id="colBrand" prefWidth="128.79995727539062" text="Brand" />
 
-                                    <TableColumn fx:id="colTechnician" prefWidth="135" text="Technician" />
+                                    <TableColumn fx:id="colTechnician" prefWidth="185.5999755859375" text="Technician" />
 
-                                    <TableColumn fx:id="colReceivedDate" prefWidth="125" text="Received Date" />
+                                    <TableColumn fx:id="colReceivedDate" prefWidth="152.800048828125" text="Received Date" />
 
-                                    <TableColumn fx:id="colStatus" prefWidth="150" text="Status" />
+                                    <TableColumn fx:id="colStatus" prefWidth="131.99993896484375" text="Status" />
+
+                                    <TableColumn fx:id="colAction" prefWidth="113.5999755859375" text="Action" />
+
                                 </columns>
                             </TableView>
 
@@ -170,7 +173,7 @@
                                     <tabs>
 
                                         <!-- TAB 1: CUSTOMER & DEVICE -->
-                                        <Tab fx:id="tabCustomerDevice" closable="false" disable="true" text="Customer &amp; Device Details">
+                                        <Tab fx:id="tabCustomerDevice" closable="false" disable="false" text="Customer &amp; Device Details">
 
                                             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
 
@@ -260,7 +263,7 @@
                                         </Tab>
 
                                         <!-- TAB 2: REPAIR & SPARE PARTS -->
-                                        <Tab fx:id="tabRepairParts" closable="false" disable="true" text="Repair &amp; Spare Parts">
+                                        <Tab fx:id="tabRepairParts" closable="false" disable="false" text="Repair &amp; Spare Parts">
 
                                             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
 
@@ -339,7 +342,7 @@
                                         </Tab>
 
                                         <!-- TAB 3: INVOICE & PAYMENT -->
-                                        <Tab fx:id="tabInvoicePayment" closable="false" disable="true" text="Invoice &amp; Payment">
+                                        <Tab fx:id="tabInvoicePayment" closable="false" disable="false" text="Invoice &amp; Payment">
 
                                             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tab-scroll">
 

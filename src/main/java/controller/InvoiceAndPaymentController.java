@@ -4,19 +4,18 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import model.dto.RepairAllocationDTO;
+import model.dto.RepairDTO;
+import model.dto.RepairPartsDTO;
+import service.InvoiceAndPaymentService;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 
 public class InvoiceAndPaymentController {
 
@@ -33,40 +32,43 @@ public class InvoiceAndPaymentController {
     private Button btnSearch;
 
     @FXML
-    private TableColumn<?, ?> colBrand;
+    private TableColumn<RepairAllocationDTO, String> colBrand;
 
     @FXML
-    private TableColumn<?, ?> colCustomerName;
+    private TableColumn<RepairAllocationDTO, String> colCustomerName;
 
     @FXML
-    private TableColumn<?, ?> colDeviceType;
+    private TableColumn<RepairAllocationDTO, String> colDeviceType;
 
     @FXML
-    private TableColumn<?, ?> colLineTotal;
+    private TableColumn<RepairPartsDTO, String> colLineTotal;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<RepairPartsDTO, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<RepairPartsDTO, String> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colQuantity;
+    private TableColumn<RepairPartsDTO, String> colQuantity;
 
     @FXML
-    private TableColumn<?, ?> colReceivedDate;
+    private TableColumn<RepairAllocationDTO, String> colReceivedDate;
 
     @FXML
-    private TableColumn<?, ?> colRepairId;
+    private TableColumn<RepairAllocationDTO, String> colRepairId;
 
     @FXML
-    private TableColumn<?, ?> colStatus;
+    private TableColumn<RepairAllocationDTO, String> colStatus;
 
     @FXML
-    private TableColumn<?, ?> colTechnician;
+    private TableColumn<RepairAllocationDTO, String> colTechnician;
 
     @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<RepairAllocationDTO, Void> colAction;
+
+    @FXML
+    private TableColumn<RepairPartsDTO, String> colUnitPrice;
 
     @FXML
     private Label lblAddress;
@@ -165,10 +167,10 @@ public class InvoiceAndPaymentController {
     private Tab tabRepairParts;
 
     @FXML
-    private TableView<?> tblReadyRepairs;
+    private TableView<RepairAllocationDTO> tblReadyRepairs;
 
     @FXML
-    private TableView<?> tblRepairParts;
+    private TableView<RepairPartsDTO> tblRepairParts;
 
     @FXML
     private TextField txtAmountPaid;
@@ -179,8 +181,20 @@ public class InvoiceAndPaymentController {
     @FXML
     private TextField txtServiceCharge;
 
+    InvoiceAndPaymentService service = new InvoiceAndPaymentService();
+
     @FXML
     public void initialize() {
+
+        colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
+        colCustomerName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+        colDeviceType.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
+        colBrand.setCellValueFactory(new PropertyValueFactory<>("brand"));
+        colTechnician.setCellValueFactory(new PropertyValueFactory<>("technician"));
+        colReceivedDate.setCellValueFactory(new PropertyValueFactory<>("receivedDate"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        tblReadyRepairs.setItems(service.getAllReadyRepair());
 
         paymentMethodGroup = new ToggleGroup();
 
@@ -188,6 +202,102 @@ public class InvoiceAndPaymentController {
         rbtnCard.setToggleGroup(paymentMethodGroup);
 
         rbtnCash.setSelected(true);
+        
+        setUpActionColumn();
+
+        txtAmountPaid.textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+                    lblSummaryPaid.setText(newValue);
+
+                    //calculateBalance(newValue,lblGrandTotal.getText());
+                }
+        );
+
+
+
+    }
+
+
+
+
+    private void setUpActionColumn() {
+
+        colAction.setCellFactory(column ->new TableCell<RepairAllocationDTO,Void>(){
+
+            private final Button viewButton = new Button("View");
+            private final HBox button = new HBox(5);
+
+            {
+                button.getChildren().addAll(viewButton);
+                viewButton.setStyle(
+                        "-fx-background-color: #0D6EFD;" +
+                                "-fx-text-fill: white;" +
+                                "-fx-background-radius: 5px;" +
+                                "-fx-cursor: hand;"
+                );
+
+                viewButton.setOnAction(event -> {
+                    RepairAllocationDTO repairAllocationDTO =  getTableView().getItems().get(getIndex());
+
+                    lblCustomerId.setText(repairAllocationDTO.getCustomerId());
+                    lblCustomerName.setText(repairAllocationDTO.getFullName());
+                    lblPhone.setText(repairAllocationDTO.getPhoneNumber());
+                    lblEmail.setText(repairAllocationDTO.getEmail());
+                    lblAddress.setText(repairAllocationDTO.getAddress());
+                    lblDeviceType.setText(repairAllocationDTO.getDeviceType());
+                    lblBrand.setText(repairAllocationDTO.getBrand());
+                    lblModel.setText(repairAllocationDTO.getModel());
+                    lblSerialNumber.setText(repairAllocationDTO.getSerialNumber());
+
+                    setUpRepairAndSparePartsDetails(repairAllocationDTO);
+
+                });
+            }
+
+            public void setUpRepairAndSparePartsDetails(RepairAllocationDTO repairAllocationDTO) {
+                        loadRepairParts(repairAllocationDTO);
+                        loadPaymentDetails(repairAllocationDTO);
+            }
+            @Override
+            protected void updateItem(Void item,boolean empty){
+                super.updateItem(item,empty);
+                if(empty){
+                    setGraphic(null);
+                }else {
+                    setGraphic(button);
+                }
+            }
+        });
+
+    }
+
+    private void loadPaymentDetails(RepairAllocationDTO repairAllocationDTO) {
+    }
+
+    private void loadRepairParts(RepairAllocationDTO repairAllocationDTO) {
+
+        lblRepairId.setText(repairAllocationDTO.getRepairId());
+        lblRepairTechnician.setText(repairAllocationDTO.getTechnician());
+        lblRepairReceivedDate.setText(repairAllocationDTO.getReceivedDate().toString());
+        txtServiceCharge.setText(repairAllocationDTO.getEstimatedServiceCharge().toString());
+        lblSummaryServiceCharge.setText(repairAllocationDTO.getEstimatedServiceCharge().toString());
+
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colLineTotal.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
+
+        tblRepairParts.setItems(service.loadSparePartsTable(repairAllocationDTO.getRepairId()));
+        BigDecimal totalLineCost =  service.getTotalLineCost(repairAllocationDTO.getRepairId());
+        lblSummaryPartsTotal.setText(totalLineCost.toString());
+        lblPartsTotal.setText(totalLineCost.toString());
+        lblGrandTotal.setText(calculateGrandTotal(repairAllocationDTO.getEstimatedServiceCharge(),totalLineCost).toString());
+    }
+
+    private BigDecimal calculateGrandTotal(BigDecimal estimatedServiceCharge, BigDecimal totalLineCost) {
+        return estimatedServiceCharge.add(totalLineCost);
     }
 
     @FXML
