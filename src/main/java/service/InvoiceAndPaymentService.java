@@ -2,6 +2,7 @@ package service;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import model.dto.InvoicePaymentDTO;
 import model.dto.RepairAllocationDTO;
 import model.dto.RepairPartsDTO;
 import model.entity.CustomerEntity;
@@ -87,12 +88,13 @@ public class InvoiceAndPaymentService {
        return totalCost;
     }
 
-    public BigDecimal calculateBalance(String newValue, String grandTotal) {
+    public BigDecimal calculateBalance(BigDecimal amount, BigDecimal total) {
 
-        BigDecimal amount = new BigDecimal(newValue);
-        BigDecimal total = new BigDecimal(grandTotal);
+        if (amount.compareTo(total) >= 0) {
+            return BigDecimal.ZERO;
+        }
 
-             return amount.subtract(total);
+        return total.subtract(amount);
     }
 
     public String genarateInviceId() {
@@ -104,6 +106,34 @@ public class InvoiceAndPaymentService {
         }
         String newInvoiceId = String.format("INV-%03d", nextId);
         return newInvoiceId;
+
+    }
+
+    public BigDecimal getChange(String newValue, String grandTotal) {
+
+        BigDecimal amountPaid = new BigDecimal(newValue);
+        BigDecimal total = new BigDecimal(grandTotal);
+
+        if (amountPaid.compareTo(total) >= 0) {
+           return amountPaid.subtract(total);
+        } else {
+            return BigDecimal.ZERO;
+        }
+    }
+
+    public String genaratePaymentId() {
+
+        String maxId = repository.generate();
+        int nextId = 1;
+        if (maxId != null) {
+            nextId = Integer.parseInt(maxId.substring(4)) + 1;
+        }
+        String newPaymentId = String.format("PAY-%03d", nextId);
+
+        return newPaymentId;
+    }
+
+    public void confirmPayment(InvoicePaymentDTO dto) {
 
     }
 }

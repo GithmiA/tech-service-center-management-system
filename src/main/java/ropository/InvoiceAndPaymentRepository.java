@@ -67,4 +67,17 @@ public class InvoiceAndPaymentRepository {
             throw new RuntimeException(e);
         }
     }
+
+    public String generate() {
+
+        String HQL = "SELECT MAX(p.paymentId) FROM PaymentEntity p";
+
+        try {
+            String maxId = session.createQuery(HQL, String.class)
+                    .uniqueResult();
+            return maxId;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import model.dto.InvoicePaymentDTO;
 import model.dto.RepairAllocationDTO;
 import model.dto.RepairDTO;
 import model.dto.RepairPartsDTO;
@@ -214,8 +215,20 @@ public class InvoiceAndPaymentController {
                     lblSummaryPaid.setText(newValue);
 
                     calculateBalance(newValue,lblGrandTotal.getText());
+                    calculateChange(newValue,lblGrandTotal.getText());
                 }
         );
+    }
+
+    private void calculateChange(String newValue, String grandTotal) {
+
+        if (newValue == null || newValue.isBlank()) {
+            lblChange.setText("0.00");
+            return;
+        }
+
+        lblChange.setText(service.getChange(newValue,grandTotal).toString());
+
     }
 
     private void calculateBalance(String newValue, String grandTotal) {
@@ -227,11 +240,13 @@ public class InvoiceAndPaymentController {
         if (grandTotal == null || grandTotal.isBlank()) {
             grandTotal = "0.00";
         }
+        BigDecimal amountPaid = new BigDecimal(newValue);
+        BigDecimal total = new BigDecimal(grandTotal);
 
-        BigDecimal balance = service.calculateBalance(newValue,grandTotal);
+        BigDecimal balance = service.calculateBalance(amountPaid,total);
         lblBalance.setText(balance.toString());
 
-        if(balance.signum() >=  0) {
+        if(balance.compareTo(BigDecimal.ZERO) == 0) {
             lblPaymentStatus.setText("Full Payment");
         } else {
             lblPaymentStatus.setText("Pending");
@@ -321,12 +336,85 @@ public class InvoiceAndPaymentController {
     @FXML
     void handleConfirmPayment(ActionEvent event) {
 
+        String invoiceId = lblInvoiceId.getText();
+        String repairId = lblRepairId.getText();
+        LocalDate invoiceDate = LocalDate.parse(lblInvoiceDate.getText());
+        BigDecimal partsTotal = new BigDecimal(lblSummaryPartsTotal.getText());
+        BigDecimal serviceCharge = new BigDecimal(lblSummaryServiceCharge.getText());
+        BigDecimal grandTotal = new BigDecimal(lblGrandTotal.getText());
+        String paymentStatus = lblPaymentStatus.getText();
+
+        BigDecimal paidAmount = new BigDecimal(lblSummaryPaid.getText());
+
+        if(paidAmount.compareTo(BigDecimal.ZERO) < 0) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Please Enter valid Amount");
+            alert.showAndWait();
+            return;
+        }
+        String paymentMethod = getPaymentMethod();
+
+        if (paymentMethod == null) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Please select a payment method");
+            alert.showAndWait();
+            return;
+        }
+
+        BigDecimal balance = new BigDecimal(lblBalance.getText());
+        BigDecimal change = new BigDecimal(lblChange.getText());
+        String paymentId = service.genaratePaymentId();
+
+        if (balance == null || change == null || serviceCharge == null ||
+                grandTotal == null || partsTotal == null) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Empty field!");
+            alert.showAndWait();
+        } else {
+            InvoicePaymentDTO dto = new InvoicePaymentDTO();
+
+            dto.setInvoiceId(invoiceId);
+            dto.setRepairId(repairId);
+            dto.setInvoiceDate(invoiceDate);
+            dto.setPartsTotal(partsTotal);
+            dto.setServiceChange(serviceCharge);
+            dto.setGrandTotal(grandTotal);
+            dto.setPaymentStatus(paymentStatus);
+            dto.setPaymentId(paymentId);
+            dto.setAmountPaid(paidAmount);
+            dto.setPaymentMethod(paymentMethod);
+            dto.setPaymentDate(LocalDate.now());
+            dto.setChangeAmount(change);
+            dto.setBalance(balance);
+
+            service.confirmPayment(dto);
+        }
+
+
+
     }
 
     @FXML
     void handleGenerateInvoice(ActionEvent event) {
         lblInvoiceId.setText(service.genarateInviceId());
         lblInvoiceDate.setText(LocalDate.now().toString());
+    }
+
+    private String getPaymentMethod() {
+        RadioButton selected =
+                (RadioButton) paymentMethodGroup.getSelectedToggle();
+
+        if (selected != null) {
+            return selected.getText();
+        }
+
+        return null;
     }
 
     @FXML

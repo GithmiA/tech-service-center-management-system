@@ -19,6 +19,7 @@ public class InvoicePaymentDTO {
     private String paymentMethod;
     private LocalDate paymentDate;
     private BigDecimal changeAmount;
+    private BigDecimal balance;
 
     public InvoicePaymentDTO() {
     }
@@ -117,5 +118,13 @@ public class InvoicePaymentDTO {
 
     public void setChangeAmount(BigDecimal changeAmount) {
         this.changeAmount = changeAmount;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
     }
 }
