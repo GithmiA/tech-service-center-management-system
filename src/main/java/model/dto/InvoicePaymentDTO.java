@@ -1,9 +1,11 @@
 package model.dto;
 
+import jakarta.persistence.Column;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-public class InvoiceDTO {
+public class InvoicePaymentDTO {
 
     private String invoiceId;
     private String repairId;
@@ -12,8 +14,13 @@ public class InvoiceDTO {
     private BigDecimal serviceChange;
     private BigDecimal grandTotal;
     private String paymentStatus;
+    private String paymentId;
+    private BigDecimal amountPaid;
+    private String paymentMethod;
+    private LocalDate paymentDate;
+    private BigDecimal changeAmount;
 
-    public InvoiceDTO() {
+    public InvoicePaymentDTO() {
     }
 
     public String getInvoiceId() {
@@ -70,5 +77,45 @@ public class InvoiceDTO {
 
     public void setPaymentStatus(String paymentStatus) {
         this.paymentStatus = paymentStatus;
+    }
+
+    public String getPaymentId() {
+        return paymentId;
+    }
+
+    public void setPaymentId(String paymentId) {
+        this.paymentId = paymentId;
+    }
+
+    public BigDecimal getAmountPaid() {
+        return amountPaid;
+    }
+
+    public void setAmountPaid(BigDecimal amountPaid) {
+        this.amountPaid = amountPaid;
+    }
+
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public LocalDate getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(LocalDate paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public BigDecimal getChangeAmount() {
+        return changeAmount;
+    }
+
+    public void setChangeAmount(BigDecimal changeAmount) {
+        this.changeAmount = changeAmount;
     }
 }

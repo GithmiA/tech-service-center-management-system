@@ -95,7 +95,15 @@ public class InvoiceAndPaymentService {
              return amount.subtract(total);
     }
 
-    public void genarateInviceId() {
+    public String genarateInviceId() {
+
+        String maxId = repository.getLastInvoiceId();
+        int nextId = 1;
+        if (maxId != null) {
+            nextId = Integer.parseInt(maxId.substring(4)) + 1;
+        }
+        String newInvoiceId = String.format("INV-%03d", nextId);
+        return newInvoiceId;
 
     }
 }

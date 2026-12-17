@@ -1,16 +1,32 @@
 package model.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+
+@Entity
+@Table(name = "invoice")
 public class InvoiceEntity {
 
+    @Id
+    @Column(name = "invoice_id")
     private String invoiceId;
+    @Column(name = "repair_id")
     private String repairId;
+    @Column(name = "invoice_date")
     private LocalDate invoiceDate;
+    @Column(name = "parts_total")
     private BigDecimal partsTotal;
+    @Column(name = "service_change")
     private BigDecimal serviceChange;
+    @Column(name = "grand_total")
     private BigDecimal grandTotal;
+    @Column(name = "payment_status")
     private String paymentStatus;
 
     public InvoiceEntity() {

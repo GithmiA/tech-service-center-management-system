@@ -16,6 +16,7 @@ import service.InvoiceAndPaymentService;
 
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class InvoiceAndPaymentController {
 
@@ -215,22 +216,7 @@ public class InvoiceAndPaymentController {
                     calculateBalance(newValue,lblGrandTotal.getText());
                 }
         );
-
-        tabPaneDetails.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldtab, newtab) -> {
-            if (newtab == tabInvoicePayment) {
-
-                if (invoiceId == null) {
-                    generateInvoiceId();
-                }
-            }
-        }));
     }
-
-    private void generateInvoiceId() {
-
-        service.genarateInviceId();
-    }
-
 
     private void calculateBalance(String newValue, String grandTotal) {
 
@@ -339,7 +325,8 @@ public class InvoiceAndPaymentController {
 
     @FXML
     void handleGenerateInvoice(ActionEvent event) {
-
+        lblInvoiceId.setText(service.genarateInviceId());
+        lblInvoiceDate.setText(LocalDate.now().toString());
     }
 
     @FXML
