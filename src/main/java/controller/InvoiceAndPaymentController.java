@@ -210,15 +210,31 @@ public class InvoiceAndPaymentController {
 
                     lblSummaryPaid.setText(newValue);
 
-                    //calculateBalance(newValue,lblGrandTotal.getText());
+                    calculateBalance(newValue,lblGrandTotal.getText());
                 }
         );
 
-
-
     }
 
+    private void calculateBalance(String newValue, String grandTotal) {
 
+        if (newValue == null || newValue.isBlank()) {
+            newValue = "0.00";
+        }
+
+        if (grandTotal == null || grandTotal.isBlank()) {
+            grandTotal = "0.00";
+        }
+
+        BigDecimal balance = service.calculateBalance(newValue,grandTotal);
+        lblBalance.setText(balance.toString());
+
+        if(balance.signum() >=  0) {
+            lblPaymentStatus.setText("Full Payment");
+        } else {
+            lblPaymentStatus.setText("Pending");
+        }
+    }
 
 
     private void setUpActionColumn() {
