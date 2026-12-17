@@ -94,4 +94,8 @@ public class InvoiceAndPaymentService {
 
              return amount.subtract(total);
     }
+
+    public void genarateInviceId() {
+
+    }
 }

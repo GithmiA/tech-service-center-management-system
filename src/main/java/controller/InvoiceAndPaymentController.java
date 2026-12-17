@@ -181,6 +181,8 @@ public class InvoiceAndPaymentController {
     @FXML
     private TextField txtServiceCharge;
 
+    String invoiceId = null;
+
     InvoiceAndPaymentService service = new InvoiceAndPaymentService();
 
     @FXML
@@ -214,7 +216,21 @@ public class InvoiceAndPaymentController {
                 }
         );
 
+        tabPaneDetails.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldtab, newtab) -> {
+            if (newtab == tabInvoicePayment) {
+
+                if (invoiceId == null) {
+                    generateInvoiceId();
+                }
+            }
+        }));
     }
+
+    private void generateInvoiceId() {
+
+        service.genarateInviceId();
+    }
+
 
     private void calculateBalance(String newValue, String grandTotal) {
 
