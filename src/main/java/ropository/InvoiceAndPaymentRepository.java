@@ -1,6 +1,10 @@
 package ropository;
 
+import model.dto.InvoicePaymentDTO;
+import model.entity.InvoiceEntity;
+import model.entity.PaymentEntity;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import ropository.db.HibernateUtil;
 
 import java.math.BigDecimal;
@@ -79,5 +83,135 @@ public class InvoiceAndPaymentRepository {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public boolean saveInvoiceAndPayment(InvoicePaymentDTO dto) {
+
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+
+            InvoiceEntity invoiceEntity = new InvoiceEntity();
+            PaymentEntity paymentEntity = new PaymentEntity();
+
+            invoiceEntity.setInvoiceId(dto.getInvoiceId());
+            invoiceEntity.setRepairId(dto.getRepairId());
+            invoiceEntity.setInvoiceDate(dto.getInvoiceDate());
+            invoiceEntity.setPartsTotal(dto.getPartsTotal());
+            invoiceEntity.setServiceChange(dto.getServiceChange());
+            invoiceEntity.setGrandTotal(dto.getGrandTotal());
+            invoiceEntity.setPaymentStatus(dto.getPaymentStatus());
+            invoiceEntity.setPaidAmount(dto.getAmountPaid());
+            invoiceEntity.setBalance(dto.getBalance());
+
+            paymentEntity.setPaymentId(dto.getPaymentId());
+            paymentEntity.setInvoiceId(dto.getInvoiceId());
+            paymentEntity.setAmountPaid(dto.getAmountPaid());
+            paymentEntity.setPaymentMethod(dto.getPaymentMethod());
+            paymentEntity.setPaymentDate(dto.getPaymentDate());
+            paymentEntity.setChangeAmount(dto.getChangeAmount());
+
+            session.persist(invoiceEntity);
+            session.persist(paymentEntity);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+                return false;
+            }
+            throw new RuntimeException("Payment Process Failed!",e);
+        }
+    }
+
+    public void UpdateRepairStatus(String repairId) {
+
+        String HQL = "UPDATE RepairEntity r SET r.status = :status WHERE r.repairId = :repairId";
+
+        Transaction transaction = null;
+
+        try {
+
+            transaction = session.beginTransaction();
+
+            session.createMutationQuery(HQL)
+                    .setParameter("status","Collected")
+                    .setParameter("repairId",repairId)
+                    .executeUpdate();
+            transaction.commit();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    public Object[] getInvoiceDetails(String repairId) {
+
+        String HQL = "SELECT i.invoiceId,i.invoiceDate,i.balance FROM InvoiceEntity i WHERE i.repairId = :repairId";
+
+        try {
+            return session.createQuery(HQL, Object[].class)
+                    .setParameter("repairId",repairId)
+                    .uniqueResult();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Boolean updateInvoice(InvoicePaymentDTO dto) {
+
+        String HQL = "FROM InvoiceEntity i WHERE i.repairId = :repairId";
+
+        Transaction transaction = null;
+
+        try {
+
+            transaction = session.beginTransaction();
+            InvoiceEntity invoice = session.createQuery(HQL, InvoiceEntity.class)
+                    .setParameter("repairId",dto.getRepairId())
+                    .uniqueResult();
+            if (invoice == null) {
+                return false;
+            }
+            invoice.setPaymentStatus(dto.getPaymentStatus());
+            invoice.setPaidAmount(dto.getAmountPaid());
+            invoice.setBalance(dto.getBalance());
+
+            session.merge(dto);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Boolean savePayment(InvoicePaymentDTO dto) {
+
+        Transaction transaction = null;
+
+        try {
+            transaction = session.beginTransaction();
+
+            PaymentEntity paymentEntity = new PaymentEntity();
+
+            paymentEntity.setPaymentId(dto.getPaymentId());
+            paymentEntity.setInvoiceId(dto.getInvoiceId());
+            paymentEntity.setAmountPaid(dto.getAmountPaid());
+            paymentEntity.setPaymentMethod(dto.getPaymentMethod());
+            paymentEntity.setPaymentDate(dto.getPaymentDate());
+            paymentEntity.setChangeAmount(dto.getChangeAmount());
+
+            session.persist(paymentEntity);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if(transaction != null) {
+                transaction.rollback();
+                return false;
+            }
+            throw new RuntimeException("Payment Process Failed!",e);
+        }
+
     }
 }

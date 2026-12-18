@@ -490,7 +490,7 @@
                                 </VBox>
 
                                 <!-- CONFIRM PAYMENT -->
-                                <Button fx:id="btnConfirmPayment" disable="true" maxWidth="Infinity" onAction="#handleConfirmPayment" prefHeight="52.0" styleClass="confirm-payment-button" text="✓   Confirm Payment   ➜" />
+                                <Button fx:id="btnConfirmPayment" disable="false" maxWidth="Infinity" onAction="#handleConfirmPayment" prefHeight="52.0" styleClass="confirm-payment-button" text="✓   Confirm Payment   ➜" />
 
                                 <Label styleClass="helper-text" text="After confirming payment, you can proceed with collection." wrapText="true" />
                             </VBox>

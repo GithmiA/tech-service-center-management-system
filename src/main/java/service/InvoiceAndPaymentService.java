@@ -11,6 +11,7 @@ import model.entity.RepairPartsEntity;
 import ropository.InvoiceAndPaymentRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public class InvoiceAndPaymentService {
@@ -133,7 +134,44 @@ public class InvoiceAndPaymentService {
         return newPaymentId;
     }
 
-    public void confirmPayment(InvoicePaymentDTO dto) {
+    public boolean confirmPayment(InvoicePaymentDTO dto) {
 
+        return repository.saveInvoiceAndPayment(dto);
+    }
+
+    public void updateRepairStatus(String repairId) {
+
+        repository.UpdateRepairStatus(repairId);
+    }
+
+    public InvoicePaymentDTO hasRecord(String repairId) {
+       Object[] results =  repository.getInvoiceDetails(repairId);
+        InvoicePaymentDTO dto = new InvoicePaymentDTO();
+
+       try {
+           if (results != null) {
+
+               String invoiceId = (String) results[0];
+               LocalDate invoiceDate = (LocalDate) results[1];
+               BigDecimal balance = (BigDecimal) results[2];
+
+               dto.setInvoiceId(invoiceId);
+               dto.setInvoiceDate(invoiceDate);
+               dto.setBalance(balance);
+
+           }
+           return dto;
+       } catch (Exception e) {
+           throw new RuntimeException(e);
+       }
+    }
+
+    public Boolean UpdateInvoice(InvoicePaymentDTO dto) {
+
+        return repository.updateInvoice(dto);
+    }
+
+    public Boolean savePayment(InvoicePaymentDTO dto) {
+        return repository.savePayment(dto);
     }
 }

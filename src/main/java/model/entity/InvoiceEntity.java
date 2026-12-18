@@ -15,7 +15,7 @@ public class InvoiceEntity {
     @Id
     @Column(name = "invoice_id")
     private String invoiceId;
-    @Column(name = "repair_id")
+    @Column(name = "repair_id",unique = true)
     private String repairId;
     @Column(name = "invoice_date")
     private LocalDate invoiceDate;
