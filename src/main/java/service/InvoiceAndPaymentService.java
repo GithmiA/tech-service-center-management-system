@@ -159,8 +159,9 @@ public class InvoiceAndPaymentService {
                dto.setInvoiceDate(invoiceDate);
                dto.setBalance(balance);
 
+               return dto;
            }
-           return dto;
+           return null;
        } catch (Exception e) {
            throw new RuntimeException(e);
        }

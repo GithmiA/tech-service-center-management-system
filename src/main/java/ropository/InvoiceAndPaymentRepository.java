@@ -151,9 +151,14 @@ public class InvoiceAndPaymentRepository {
         String HQL = "SELECT i.invoiceId,i.invoiceDate,i.balance FROM InvoiceEntity i WHERE i.repairId = :repairId";
 
         try {
-            return session.createQuery(HQL, Object[].class)
+            Object[] result = session.createQuery(HQL, Object[].class)
                     .setParameter("repairId",repairId)
                     .uniqueResult();
+            if (result == null) {
+                return null;
+            } else {
+                return result;
+            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -178,7 +183,7 @@ public class InvoiceAndPaymentRepository {
             invoice.setPaidAmount(dto.getAmountPaid());
             invoice.setBalance(dto.getBalance());
 
-            session.merge(dto);
+            session.merge(invoice);
             transaction.commit();
             return true;
         } catch (Exception e) {
