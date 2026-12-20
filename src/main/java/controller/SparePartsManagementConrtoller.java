@@ -401,6 +401,7 @@ public class SparePartsManagementConrtoller {
 
     @FXML
     void invoiceOnAction(ActionEvent event) {
+
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
             stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/invoiceandpayment_page.fxml"))));
@@ -408,7 +409,6 @@ public class SparePartsManagementConrtoller {
             throw new RuntimeException(e);
         }
         stage.show();
-
     }
 
     @FXML
