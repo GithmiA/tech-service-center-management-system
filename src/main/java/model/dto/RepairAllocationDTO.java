@@ -21,6 +21,8 @@ public class RepairAllocationDTO {
     private BigDecimal estimatedServiceCharge;
     private String status;
     private String diagnosis;
+    private String fault;
+    private String technicianNotes;
     private BigDecimal totalCost;
     private Long partsCount;
 
@@ -169,5 +171,21 @@ public class RepairAllocationDTO {
 
     public Long getPartsCount() {
         return partsCount;
+    }
+
+    public String getFault() {
+        return fault;
+    }
+
+    public void setFault(String fault) {
+        this.fault = fault;
+    }
+
+    public String getTechnicianNotes() {
+        return technicianNotes;
+    }
+
+    public void setTechnicianNotes(String technicianNotes) {
+        this.technicianNotes = technicianNotes;
     }
 }

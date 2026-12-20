@@ -1,0 +1,246 @@
+
+/* Main Window */
+
+.popup-root {
+    -fx-background-color: #edf3fc;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Header */
+
+.header {
+    -fx-background-color: linear-gradient(
+        to right,
+        #0b3268,
+        #06234c
+    );
+}
+
+.header-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.header-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #c8d8ef;
+}
+
+.header-id-label {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b8cce7;
+}
+
+.header-id {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: #244c7e;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 14px;
+}
+
+/* Content */
+
+.content {
+    -fx-background-color: #edf3fc;
+}
+
+/* Tabs */
+
+.details-tabs {
+    -fx-background-color: transparent;
+}
+
+.details-tabs > .tab-header-area {
+    -fx-padding: 0 0 5px 0;
+}
+
+.details-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.details-tabs .tab {
+    -fx-background-color: #dce6f3;
+    -fx-background-radius: 7px 7px 0 0;
+    -fx-padding: 10px 18px;
+    -fx-background-insets: 0;
+}
+
+.details-tabs .tab:selected {
+    -fx-background-color: #ffffff;
+}
+
+.details-tabs .tab .tab-label {
+    -fx-text-fill: #536780;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.details-tabs .tab:selected .tab-label {
+    -fx-text-fill: #0b3268;
+}
+
+.details-tabs > .tab-content-area {
+    -fx-background-color: white;
+    -fx-background-radius: 0 0 10px 10px;
+}
+
+/* Scroll Pane */
+
+.details-scroll {
+    -fx-background-color: white;
+    -fx-background: white;
+    -fx-border-color: transparent;
+}
+
+.details-scroll > .viewport {
+    -fx-background-color: white;
+}
+
+.tab-content {
+    -fx-background-color: white;
+    -fx-padding: 22px;
+}
+
+/* Section Titles */
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3268;
+}
+
+/* Field Labels */
+
+.field-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8290a4;
+}
+
+/* Field Values */
+
+.field-value {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #263b56;
+    -fx-padding: 5px 0;
+}
+
+.status-value {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16804a;
+    -fx-background-color: #e4f6ec;
+    -fx-background-radius: 5px;
+    -fx-padding: 6px 12px;
+}
+
+/* Description */
+
+.description-box {
+    -fx-background-color: #f3f6fb;
+    -fx-background-radius: 7px;
+    -fx-padding: 13px;
+    -fx-font-size: 12px;
+    -fx-text-fill: #344761;
+    -fx-line-spacing: 3px;
+}
+
+/* Separator */
+
+.separator .line {
+    -fx-border-color: #e6ebf2;
+    -fx-border-width: 0.7px;
+}
+
+/* Parts Table */
+
+.parts-table {
+    -fx-background-color: white;
+    -fx-border-color: #e1e8f1;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-table-cell-border-color: #edf1f6;
+}
+
+.parts-table .column-header-background {
+    -fx-background-color: #eaf0f8;
+}
+
+.parts-table .column-header {
+    -fx-background-color: #eaf0f8;
+    -fx-size: 38px;
+}
+
+.parts-table .column-header .label {
+    -fx-text-fill: #0b3268;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.parts-table .table-cell {
+    -fx-font-size: 11px;
+    -fx-text-fill: #344761;
+    -fx-alignment: CENTER;
+    -fx-padding: 10px 8px;
+}
+
+.parts-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 38px;
+}
+
+.parts-table .table-row-cell:odd {
+    -fx-background-color: #f8fafd;
+}
+
+.parts-table .table-row-cell:selected {
+    -fx-background-color: #dce9fa;
+}
+
+/* Totals */
+
+.total-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #52657e;
+}
+
+.total-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3268;
+}
+
+.grand-total {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3268;
+}
+
+/* Footer */
+
+.footer {
+    -fx-background-color: white;
+    -fx-border-color: #e3eaf3 transparent transparent transparent;
+}
+
+/* Close Button */
+
+.close-button {
+    -fx-background-color: #0b3268;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 28px;
+    -fx-cursor: hand;
+}
+
+.close-button:hover {
+    -fx-background-color: #164985;
+}

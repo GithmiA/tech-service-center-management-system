@@ -53,9 +53,11 @@
                         styleClass="menu-button"/>
 
                 <Button text="◷   Repair History"
+                        onAction="#repairhistoryOnAction"
                         styleClass="menu-button"/>
 
                 <Button text="▥   Reports"
+                        onAction="#reportsOnAction"
                         styleClass="menu-button"/>
 
                 <Separator/>
