@@ -4,10 +4,12 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.dto.RepairAllocationDTO;
 import model.dto.RepairDTO;
@@ -84,6 +86,8 @@ public class RepairHistoryController {
     private TextField txtSearchRepairId;
 
     RepairHistoryService service = new RepairHistoryService();
+    RepairHistoryViewController controller = new RepairHistoryViewController();
+
     @FXML
     public void initialize() {
         colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
@@ -127,7 +131,30 @@ public class RepairHistoryController {
                 );
 
                 viewButton.setOnAction(event -> {
+
                     RepairAllocationDTO dto =  getTableView().getItems().get(getIndex());
+
+                    try {
+                        FXMLLoader loader = new FXMLLoader(
+                                getClass().getResource("/view/repairhistoryview_page.fxml")
+                        );
+
+                        Parent root = loader.load();
+
+                        RepairHistoryViewController controller = loader.getController();
+
+                        controller.getAllDetails(dto);
+
+                        Stage stage = new Stage();
+                        stage.setScene(new Scene(root));
+                        stage.setTitle("Add Spare Parts");
+
+                        stage.initModality(Modality.APPLICATION_MODAL);
+                        stage.showAndWait();
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
 
                 });
             }
@@ -250,7 +277,7 @@ public class RepairHistoryController {
 
         Stage stage=(Stage)((Node) event.getSource()).getScene().getWindow();
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/repairhistory_page.fxml"))));
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/reports_page.fxml"))));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

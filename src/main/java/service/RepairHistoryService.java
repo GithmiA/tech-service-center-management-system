@@ -47,6 +47,9 @@ public class RepairHistoryService {
             dto.setSerialNumber(repairEntity.getSerialNumber());
             dto.setTechnician(repairEntity.getTechnician());
             dto.setDiagnosis(repairEntity.getDiagnosis());
+            dto.setFault(repairEntity.getReportedFault());
+            dto.setTechnicianNotes(repairEntity.getTechnicianNotes());
+            dto.setEstimatedServiceCharge(repairEntity.getEstimatedServiceCharge());
 
             observableList.add(dto);
         }
