@@ -12,8 +12,9 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
-import model.dto.ReportsDTO;
+import model.dto.SparePartsDTO;
 import service.ReportsService;
 
 import java.io.IOException;
@@ -34,19 +35,19 @@ public class ReportsController {
     private Button btnRefresh;
 
     @FXML
-    private TableColumn<?, ?> colCurrentStock;
+    private TableColumn<SparePartsDTO, String> colCurrentStock;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<SparePartsDTO, String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<SparePartsDTO, String> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colReorderLevel;
+    private TableColumn<SparePartsDTO, String> colReorderLevel;
 
     @FXML
-    private TableColumn<?, ?> colStockStatus;
+    private TableColumn<SparePartsDTO, String> colStockStatus;
 
     @FXML
     private DatePicker dateFrom;
@@ -76,10 +77,21 @@ public class ReportsController {
     private PieChart pieRepairStatus;
 
     @FXML
-    private TableView<?> tblLowStock;
+    private TableView<SparePartsDTO> tblLowStock;
 
     ReportsService service = new ReportsService();
 
+    @FXML
+    public void initialize() {
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colReorderLevel.setCellValueFactory(new PropertyValueFactory<>("reorderLevel"));
+        colStockStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+        colCurrentStock.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
+        lblCurrentDate.setText(LocalDate.now().toString());
+        lblLowStockRecords.setText("Showing " + tblLowStock.getItems().size() + "records");
+        tblLowStock.setItems(service.loadTable());
+    }
 
     @FXML
     void clearFilters(ActionEvent event) {
@@ -96,7 +108,8 @@ public class ReportsController {
 
             lblTotalRevenue.setText(service.getTotalRevenue(fromDate,toDate).toString());
             lblServiceRevenue.setText(service.getTotalServiceChange(fromDate,toDate).toString());
-
+            lblCompletedRepairs.setText(service.getCompletedRepairs(fromDate,toDate).toString());
+            lblLowStockCount.setText(service.getSparParts().toString());
         }
 
     }

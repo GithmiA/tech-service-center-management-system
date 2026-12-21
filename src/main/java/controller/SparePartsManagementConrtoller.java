@@ -213,7 +213,13 @@ public class SparePartsManagementConrtoller {
                 "Connector",
                 "Input Device",
                 "Cooling",
-                "Display"
+                "Display",
+                "Keyboard",
+                "Charger",
+                "Network",
+                "Port",
+                "Audio",
+                "Peripheral"
         );
 
         cmbCompatibleDevice.getItems().addAll(

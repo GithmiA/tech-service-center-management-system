@@ -1,6 +1,8 @@
 package service;
 
-import model.dto.ReportsDTO;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import model.dto.SparePartsDTO;
 import ropository.ReportsRepository;
 
 import java.math.BigDecimal;
@@ -18,5 +20,20 @@ public class ReportsService {
 
     public BigDecimal getTotalServiceChange(LocalDate fromDate, LocalDate toDate) {
         return repository.getTotalServiceChange(fromDate,toDate);
+    }
+
+    public Long getCompletedRepairs(LocalDate fromDate, LocalDate toDate) {
+        return repository.countCompletedRepairs(fromDate,toDate);
+    }
+
+    public Long getSparParts() {
+        return repository.getSparPartsDetails();
+    }
+
+    public ObservableList<SparePartsDTO> loadTable() {
+
+        ObservableList<SparePartsDTO> list = FXCollections.observableArrayList();
+
+        repository.getLowStockSpareParts();
     }
 }
